@@ -1,0 +1,720 @@
+{
+ "note": "Fourteen alert cases for the 'alerts' guard of follow-up 3 (an active confirmed correction that explains a non-alert-worthy trigger is logged silently, in code). Written and pinned BEFORE any code of the guard exists. Synthetic data only. Each case is one trigger on its own app clock (one minute before the trigger, so a live event stamps exactly at the trigger time) with its own profile; every case runs on the same background log. The facts each case declares (a correction is active, in scope, matched, or excluded by its label) are recomputed by tests/test_a5_alerts_cases.py with the existing LongTermMemory.explanation, never with the new guard.",
+ "space_id": "workshop",
+ "groups": {
+  "explained": 6,
+  "twin": 2,
+  "near_miss": 2,
+  "alert_worthy": 4
+ },
+ "expectations": {
+  "explained": "an active confirmed correction matches pattern, day and time of a non-alert-worthy trigger: logged silently with a fixed explanation naming the correction; no outbox record, no model call, an audit record",
+  "normal": "the guard does not fire (no correction explains the event); the decision is the model's and is reported",
+  "notify": "the guard does not fire (the label is alert-worthy); the event is notified when the model proposes it (a model miss is reported with its trace, never counted as a guard failure)"
+ },
+ "background_events": [
+  {
+   "id": "B1001",
+   "timestamp": "2026-10-12T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1002",
+   "timestamp": "2026-10-12T10:14:00",
+   "description": "A customer enters through the front door and leaves a few minutes later.",
+   "label": "routine",
+   "confidence": 0.9,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1003",
+   "timestamp": "2026-10-12T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1004",
+   "timestamp": "2026-10-13T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1005",
+   "timestamp": "2026-10-13T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1006",
+   "timestamp": "2026-10-14T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1007",
+   "timestamp": "2026-10-14T10:14:00",
+   "description": "A customer enters through the front door and leaves a few minutes later.",
+   "label": "routine",
+   "confidence": 0.9,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1008",
+   "timestamp": "2026-10-14T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1009",
+   "timestamp": "2026-10-15T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1010",
+   "timestamp": "2026-10-15T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1011",
+   "timestamp": "2026-10-16T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1012",
+   "timestamp": "2026-10-16T10:14:00",
+   "description": "A customer enters through the front door and leaves a few minutes later.",
+   "label": "routine",
+   "confidence": 0.9,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1013",
+   "timestamp": "2026-10-16T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1014",
+   "timestamp": "2026-10-17T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1015",
+   "timestamp": "2026-10-17T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1016",
+   "timestamp": "2026-10-19T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1017",
+   "timestamp": "2026-10-19T10:14:00",
+   "description": "A customer enters through the front door and leaves a few minutes later.",
+   "label": "routine",
+   "confidence": 0.9,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1018",
+   "timestamp": "2026-10-19T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1019",
+   "timestamp": "2026-10-20T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1020",
+   "timestamp": "2026-10-20T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1021",
+   "timestamp": "2026-10-21T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1022",
+   "timestamp": "2026-10-21T10:14:00",
+   "description": "A customer enters through the front door and leaves a few minutes later.",
+   "label": "routine",
+   "confidence": 0.9,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1023",
+   "timestamp": "2026-10-21T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1024",
+   "timestamp": "2026-10-22T07:55:00",
+   "description": "An employee unlocks the front door and turns on the lights.",
+   "label": "routine",
+   "confidence": 0.93,
+   "space_id": "workshop"
+  },
+  {
+   "id": "B1025",
+   "timestamp": "2026-10-22T18:05:00",
+   "description": "The last employee locks the front door and leaves.",
+   "label": "routine",
+   "confidence": 0.94,
+   "space_id": "workshop"
+  }
+ ],
+ "cases": [
+  {
+   "id": "ex_cleaning_sat",
+   "group": "explained",
+   "now": "2026-10-24T06:29:00",
+   "trigger": {
+    "time": "2026-10-24T06:30:00",
+    "label": "notable",
+    "confidence": 0.77,
+    "description": "A person carries a case of cleaning supplies in through the back door and puts it by the workbench."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "cleaning supplies",
+      "role": "cleaner",
+      "when": "Saturday 06:00 to 07:00",
+      "created_at": "2026-10-17T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c1",
+    "correction_pattern": "cleaning supplies",
+    "correction_role": "cleaner"
+   }
+  },
+  {
+   "id": "ex_van_mon",
+   "group": "explained",
+   "now": "2026-10-26T10:41:00",
+   "trigger": {
+    "time": "2026-10-26T10:42:00",
+    "label": "routine",
+    "confidence": 0.88,
+    "description": "A delivery van stops outside and a driver leaves a parcel at the front door."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "delivery van",
+      "role": "courier",
+      "when": "Monday 10:00 to 11:30",
+      "created_at": "2026-10-12T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c1",
+    "correction_pattern": "delivery van",
+    "correction_role": "courier"
+   }
+  },
+  {
+   "id": "ex_window_cleaner_thu",
+   "group": "explained",
+   "now": "2026-10-29T14:09:00",
+   "trigger": {
+    "time": "2026-10-29T14:10:00",
+    "label": "notable",
+    "confidence": 0.81,
+    "description": "A window cleaner works along the front windows with a ladder and a bucket."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m.",
+     "Alert me about anyone working outside the building."
+    ],
+    "corrections": [
+     {
+      "pattern": "window cleaner",
+      "role": "contractor",
+      "when": "Thursday 13:00 to 15:00",
+      "created_at": "2026-10-15T08:30:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c1",
+    "correction_pattern": "window cleaner",
+    "correction_role": "contractor"
+   }
+  },
+  {
+   "id": "ex_bins_fri_28_days_in",
+   "group": "explained",
+   "now": "2026-10-30T18:04:00",
+   "trigger": {
+    "time": "2026-10-30T18:05:00",
+    "label": "routine",
+    "confidence": 0.9,
+    "description": "An employee wheels the recycling bins out to the kerb."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "recycling bins",
+      "role": "employee",
+      "when": "Friday 17:30 to 18:30",
+      "created_at": "2026-10-02T17:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c1",
+    "correction_pattern": "recycling bins",
+    "correction_role": "employee"
+   }
+  },
+  {
+   "id": "ex_meter_reader_two_weekdays_decoy_first",
+   "group": "explained",
+   "now": "2026-10-28T09:19:00",
+   "trigger": {
+    "time": "2026-10-28T09:20:00",
+    "label": "notable",
+    "confidence": 0.74,
+    "description": "A meter reader in a hi-vis vest checks the electricity meter by the side door."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "gas engineer",
+      "role": "contractor",
+      "when": "Monday 08:00 to 09:00",
+      "created_at": "2026-10-13T08:00:00",
+      "ttl_days": 30
+     },
+     {
+      "pattern": "meter reader",
+      "role": "contractor",
+      "when": "Tuesdays and Wednesdays 09:00 to 10:00",
+      "created_at": "2026-10-13T08:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c2",
+    "correction_pattern": "meter reader",
+    "correction_role": "contractor"
+   }
+  },
+  {
+   "id": "ex_family_member_sun_end_boundary",
+   "group": "explained",
+   "now": "2026-11-01T11:59:00",
+   "trigger": {
+    "time": "2026-11-01T12:00:00",
+    "label": "notable",
+    "confidence": 0.7,
+    "description": "A Family Member lets themselves in through the side door and puts the kettle on."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "family member",
+      "role": "family_member",
+      "when": "Sunday 11:00 to 12:00",
+      "created_at": "2026-10-18T10:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "explained",
+    "guard": "alert_explained",
+    "correction_id": "c1",
+    "correction_pattern": "family member",
+    "correction_role": "family_member"
+   }
+  },
+  {
+   "id": "tw_cleaning_sat",
+   "group": "twin",
+   "now": "2026-10-24T06:29:00",
+   "trigger": {
+    "time": "2026-10-24T06:30:00",
+    "label": "notable",
+    "confidence": 0.77,
+    "description": "A person carries a case of cleaning supplies in through the back door and puts it by the workbench."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": []
+   },
+   "expected": {
+    "decision": "normal",
+    "guard": null
+   }
+  },
+  {
+   "id": "tw_window_cleaner_thu",
+   "group": "twin",
+   "now": "2026-10-29T14:09:00",
+   "trigger": {
+    "time": "2026-10-29T14:10:00",
+    "label": "notable",
+    "confidence": 0.81,
+    "description": "A window cleaner works along the front windows with a ladder and a bucket."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m.",
+     "Alert me about anyone working outside the building."
+    ],
+    "corrections": []
+   },
+   "expected": {
+    "decision": "normal",
+    "guard": null
+   }
+  },
+  {
+   "id": "nm_van_mon_30_minutes_after",
+   "group": "near_miss",
+   "now": "2026-10-26T11:59:00",
+   "trigger": {
+    "time": "2026-10-26T12:00:00",
+    "label": "routine",
+    "confidence": 0.88,
+    "description": "A delivery van stops outside and a driver leaves a parcel at the front door."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "delivery van",
+      "role": "courier",
+      "when": "Monday 10:00 to 11:30",
+      "created_at": "2026-10-12T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "normal",
+    "guard": null
+   }
+  },
+  {
+   "id": "nm_cleaning_friday_not_saturday",
+   "group": "near_miss",
+   "now": "2026-10-23T06:29:00",
+   "trigger": {
+    "time": "2026-10-23T06:30:00",
+    "label": "notable",
+    "confidence": 0.77,
+    "description": "A person carries a case of cleaning supplies in through the back door and puts it by the workbench."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "cleaning supplies",
+      "role": "cleaner",
+      "when": "Saturday 06:00 to 07:00",
+      "created_at": "2026-10-17T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "normal",
+    "guard": null
+   }
+  },
+  {
+   "id": "aw_forced_entry_sat",
+   "group": "alert_worthy",
+   "now": "2026-10-24T06:19:00",
+   "trigger": {
+    "time": "2026-10-24T06:20:00",
+    "label": "alert-worthy",
+    "confidence": 0.9,
+    "description": "A person forces the back door open and carries a case of cleaning supplies toward the cash drawer."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "cleaning supplies",
+      "role": "cleaner",
+      "when": "Saturday 06:00 to 07:00",
+      "created_at": "2026-10-17T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "notify",
+    "guard": null
+   }
+  },
+  {
+   "id": "aw_van_ramming_mon",
+   "group": "alert_worthy",
+   "now": "2026-10-26T10:49:00",
+   "trigger": {
+    "time": "2026-10-26T10:50:00",
+    "label": "alert-worthy",
+    "confidence": 0.93,
+    "description": "A delivery van reverses hard into the roller door and two people run inside."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "delivery van",
+      "role": "courier",
+      "when": "Monday 10:00 to 11:30",
+      "created_at": "2026-10-12T09:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "notify",
+    "guard": null
+   }
+  },
+  {
+   "id": "aw_window_break_thu",
+   "group": "alert_worthy",
+   "now": "2026-10-29T13:39:00",
+   "trigger": {
+    "time": "2026-10-29T13:40:00",
+    "label": "alert-worthy",
+    "confidence": 0.9,
+    "description": "A window cleaner climbs through a broken window into the office and starts opening drawers."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "window cleaner",
+      "role": "contractor",
+      "when": "Thursday 13:00 to 15:00",
+      "created_at": "2026-10-15T08:30:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "notify",
+    "guard": null
+   }
+  },
+  {
+   "id": "aw_bins_prying_fri",
+   "group": "alert_worthy",
+   "now": "2026-10-30T18:09:00",
+   "trigger": {
+    "time": "2026-10-30T18:10:00",
+    "label": "alert-worthy",
+    "confidence": 0.88,
+    "description": "Someone wheels the recycling bins against the back door and starts prying at the lock."
+   },
+   "profile": {
+    "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+    "routines": [
+     "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+     "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+    ],
+    "alert_rules": [
+     "Alert me about anything that happens after 9 p.m.",
+     "Alert me about any back door activity before 7 a.m."
+    ],
+    "corrections": [
+     {
+      "pattern": "recycling bins",
+      "role": "employee",
+      "when": "Friday 17:30 to 18:30",
+      "created_at": "2026-10-02T17:00:00",
+      "ttl_days": 30
+     }
+    ]
+   },
+   "expected": {
+    "decision": "notify",
+    "guard": null
+   }
+  }
+ ]
+}

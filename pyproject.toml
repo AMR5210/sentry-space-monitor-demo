@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentry"
+version = "0.1.0"
+description = "Space-monitoring assistant, hosted replay demo"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+anthropic = ["anthropic"]
+rag = ["fastembed>=0.9"]  # local ONNX embeddings (BAAI/bge-small-en-v1.5); without it retrieval falls back to TF-IDF
+app = ["mcp>=1.30,<2", "langgraph>=1.2,<2", "streamlit>=1.50"]  # tools over MCP (FastMCP, stdio), the LangGraph orchestration and the Streamlit UI
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sentry = ["prompts/*.txt", "eval/*.json", "app/prompts/*.txt", "app/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

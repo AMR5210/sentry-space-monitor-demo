@@ -1,0 +1,55 @@
+{"id": "W1001", "timestamp": "2026-10-07T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1002", "timestamp": "2026-10-07T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1003", "timestamp": "2026-10-07T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1004", "timestamp": "2026-10-07T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1005", "timestamp": "2026-10-08T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1006", "timestamp": "2026-10-08T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1007", "timestamp": "2026-10-08T11:02:00", "description": "A courier leaves a package by the front door.", "label": "routine", "confidence": 0.88, "space_id": "workshop"}
+{"id": "W1008", "timestamp": "2026-10-08T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1009", "timestamp": "2026-10-08T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1010", "timestamp": "2026-10-09T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1011", "timestamp": "2026-10-09T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1012", "timestamp": "2026-10-09T13:15:00", "description": "An employee sweeps sawdust from the floor near the lathe.", "label": "notable", "confidence": 0.8, "space_id": "workshop"}
+{"id": "W1013", "timestamp": "2026-10-09T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1014", "timestamp": "2026-10-09T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1015", "timestamp": "2026-10-10T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1016", "timestamp": "2026-10-10T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1017", "timestamp": "2026-10-10T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1018", "timestamp": "2026-10-12T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1019", "timestamp": "2026-10-12T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1020", "timestamp": "2026-10-12T11:05:00", "description": "A courier leaves a package by the front door.", "label": "routine", "confidence": 0.88, "space_id": "workshop"}
+{"id": "W1021", "timestamp": "2026-10-12T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1022", "timestamp": "2026-10-12T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1023", "timestamp": "2026-10-13T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1024", "timestamp": "2026-10-13T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1025", "timestamp": "2026-10-13T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1026", "timestamp": "2026-10-13T16:40:00", "description": "An employee works at the workbench with the lathe running.", "label": "routine", "confidence": 0.86, "space_id": "workshop"}
+{"id": "W1027", "timestamp": "2026-10-13T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1028", "timestamp": "2026-10-14T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1029", "timestamp": "2026-10-14T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1030", "timestamp": "2026-10-14T11:00:00", "description": "A courier leaves a package by the front door.", "label": "routine", "confidence": 0.88, "space_id": "workshop"}
+{"id": "W1031", "timestamp": "2026-10-14T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1032", "timestamp": "2026-10-14T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1033", "timestamp": "2026-10-15T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1034", "timestamp": "2026-10-15T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1035", "timestamp": "2026-10-15T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1036", "timestamp": "2026-10-15T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1037", "timestamp": "2026-10-15T21:18:00", "description": "A light is on near the lathe after closing. No one is visible.", "label": "notable", "confidence": 0.72, "space_id": "workshop"}
+{"id": "W1038", "timestamp": "2026-10-16T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1039", "timestamp": "2026-10-16T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1040", "timestamp": "2026-10-16T11:03:00", "description": "A courier leaves a package by the front door.", "label": "routine", "confidence": 0.88, "space_id": "workshop"}
+{"id": "W1041", "timestamp": "2026-10-16T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1042", "timestamp": "2026-10-16T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1043", "timestamp": "2026-10-17T06:30:00", "description": "A person carries a case of cleaning supplies in through the back door and puts it by the workbench.", "label": "notable", "confidence": 0.77, "space_id": "workshop"}
+{"id": "W1044", "timestamp": "2026-10-17T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1045", "timestamp": "2026-10-17T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1046", "timestamp": "2026-10-17T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1047", "timestamp": "2026-10-18T03:40:00", "description": "A vehicle idles outside for a few minutes and drives away.", "label": "notable", "confidence": 0.7, "space_id": "workshop"}
+{"id": "W1048", "timestamp": "2026-10-19T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}
+{"id": "W1049", "timestamp": "2026-10-19T10:14:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1050", "timestamp": "2026-10-19T11:01:00", "description": "A courier leaves a package by the front door.", "label": "routine", "confidence": 0.88, "space_id": "workshop"}
+{"id": "W1051", "timestamp": "2026-10-19T14:28:00", "description": "A customer enters through the front door and leaves a few minutes later.", "label": "routine", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1052", "timestamp": "2026-10-19T18:05:00", "description": "The last employee locks the front door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "workshop"}
+{"id": "W1053", "timestamp": "2026-10-19T19:45:00", "description": "The back door is open and no one is nearby.", "label": "notable", "confidence": 0.74, "space_id": "workshop"}
+{"id": "W1054", "timestamp": "2026-10-20T02:14:00", "description": "A person opens the back door and walks in. They carry a bag toward the workbench.", "label": "alert-worthy", "confidence": 0.9, "space_id": "workshop"}
+{"id": "W1055", "timestamp": "2026-10-20T07:55:00", "description": "An employee unlocks the front door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "workshop"}

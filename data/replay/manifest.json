@@ -1,0 +1,594 @@
+{
+ "entries": [
+  {
+   "attempt": 1,
+   "composer_key": {
+    "event_ids": [
+     "E0824",
+     "E0825",
+     "E0826",
+     "E0827",
+     "E0828",
+     "E0829",
+     "E0830",
+     "E0831",
+     "E0832",
+     "E0833",
+     "E0834",
+     "E0835",
+     "E0836",
+     "E0837"
+    ],
+    "question": "What happened on Saturday, October 17th?"
+   },
+   "composer_text": "```json\n{\n  \"route\": \"ask_activity\",\n  \"answer\": \"A person entered through the back door at 06:24 carrying cleaning supplies. The shop then operated normally with one employee and regular customer traffic from 08:00 through 16:27. The last employee left and locked the front door at 18:03.\",\n  \"evidence\": [\n    {\"event_id\": \"E0824\", \"time\": \"2026-10-17T06:24\"},\n    {\"event_id\": \"E0825\", \"time\": \"2026-10-17T08:00\"},\n    {\"event_id\": \"E0826\", \"time\": \"2026-10-17T09:07\"},\n    {\"event_id\": \"E0827\", \"time\": \"2026-10-17T09:31\"},\n    {\"event_id\": \"E0828\", \"time\": \"2026-10-17T09:31\"},\n    {\"event_id\": \"E0829\", \"time\": \"2026-10-17T09:56\"},\n    {\"event_id\": \"E0830\", \"time\": \"2026-10-17T12:33\"},\n    {\"event_id\": \"E0831\", \"time\": \"2026-10-17T13:04\"},\n    {\"event_id\": \"E0832\", \"time\": \"2026-10-17T13:23\"},\n    {\"event_id\": \"E0833\", \"time\": \"2026-10-17T15:41\"},\n    {\"event_id\": \"E0834\", \"time\": \"2026-10-17T15:56\"},\n    {\"event_id\": \"E0835\", \"time\": \"2026-10-17T16:03\"},\n    {\"event_id\": \"E0836\", \"time\": \"2026-10-17T16:27\"},\n    {\"event_id\": \"E0837\", \"time\": \"2026-10-17T18:03\"}\n  ],\n  \"confidence\": \"medium\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "expected": {
+    "cited_ids": [
+     "E0824",
+     "E0825",
+     "E0826",
+     "E0827",
+     "E0828",
+     "E0829",
+     "E0830",
+     "E0831",
+     "E0832",
+     "E0833",
+     "E0834",
+     "E0835",
+     "E0836",
+     "E0837"
+    ],
+    "composed_text": "A person entered through the back door at 06:24 carrying cleaning supplies. The shop then operated normally with one employee and regular customer traffic from 08:00 through 16:27. The last employee left and locked the front door at 18:03.\nEvidence: E0824 (2026-10-17T06:24), E0825 (2026-10-17T08:00), E0826 (2026-10-17T09:07), E0827 (2026-10-17T09:31), E0828 (2026-10-17T09:31), E0829 (2026-10-17T09:56), E0830 (2026-10-17T12:33), E0831 (2026-10-17T13:04), E0832 (2026-10-17T13:23), E0833 (2026-10-17T15:41), E0834 (2026-10-17T15:56), E0835 (2026-10-17T16:03), E0836 (2026-10-17T16:27), E0837 (2026-10-17T18:03)",
+    "route": "ask_activity",
+    "route_path": "fixed",
+    "text": "A person entered through the back door at 06:24 carrying cleaning supplies. The shop then operated normally with one employee and regular customer traffic from 08:00 through 16:27. The last employee left and locked the front door at 18:03.\nEvidence: E0824 (2026-10-17T06:24), E0825 (2026-10-17T08:00), E0826 (2026-10-17T09:07), E0827 (2026-10-17T09:31), E0828 (2026-10-17T09:31), E0829 (2026-10-17T09:56), E0830 (2026-10-17T12:33), E0831 (2026-10-17T13:04), E0832 (2026-10-17T13:23), E0833 (2026-10-17T15:41), E0834 (2026-10-17T15:56), E0835 (2026-10-17T16:03), E0836 (2026-10-17T16:27), E0837 (2026-10-17T18:03)",
+    "window_rule": "date october 17"
+   },
+   "id": "oct17-attempt1-turn1",
+   "kind": "chat",
+   "note": "One run, used as is (no re-rolling). Both attempts are kept if there is more than one: see meta.demo_recording.",
+   "planner_key": null,
+   "planner_source": "none (code path)",
+   "planner_texts": [],
+   "question": "What happened on Saturday, October 17th?",
+   "recorded": "2026-11-29T21:52:19-05:00",
+   "recorded_seconds": 48.4,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "embedder": "auto",
+    "events": "events_long.jsonl",
+    "guard_groups": "on (all groups)",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "space": "workshop",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/final/oct17_pair_attempt1.jsonl",
+    "record_ref": {
+     "kind": "turn",
+     "turn": 1
+    },
+    "record_sha256": "d57e02567cc9acff1e0740cdf11f56dc8983624c5a68c14078e5c233b8e2e36b",
+    "run_id": "rec70476:550a00bf89"
+   }
+  },
+  {
+   "attempt": 1,
+   "composer_key": {
+    "event_ids": [
+     "E0824"
+    ],
+    "question": "Tell me more about E0824"
+   },
+   "composer_text": "```json\n{\n  \"route\": \"deep_look\",\n  \"answer\": \"A person entered through the back door at 06:24 on October 17th carrying cleaning supplies (E0824). This was about 1.5 hours before the shop's normal opening time. The camera recorded this with 0.73 confidence.\",\n  \"evidence\": [{\"event_id\": \"E0824\", \"time\": \"2026-10-17T06:24\"}],\n  \"confidence\": \"medium\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "expected": {
+    "cited_ids": [
+     "E0824"
+    ],
+    "composed_text": "A person entered through the back door at 06:24 on October 17th carrying cleaning supplies (E0824). This was about 1.5 hours before the shop's normal opening time. The camera recorded this with 0.73 confidence.\nEvidence: E0824 (2026-10-17T06:24)",
+    "route": "deep_look",
+    "route_path": "planner",
+    "text": "A person entered through the back door at 06:24 on October 17th carrying cleaning supplies (E0824). This was about 1.5 hours before the shop's normal opening time. The camera recorded this with 0.73 confidence.\nEvidence: E0824 (2026-10-17T06:24)",
+    "window_rule": "session (previous turn)"
+   },
+   "id": "oct17-attempt1-turn2",
+   "kind": "chat",
+   "note": "One run, used as is (no re-rolling). Both attempts are kept if there is more than one: see meta.demo_recording.",
+   "planner_key": {
+    "question": "Tell me more about E0824",
+    "windows": [
+     [
+      "2026-10-17T00:00:00",
+      "2026-10-17T23:59:59"
+     ]
+    ]
+   },
+   "planner_source": "verbatim",
+   "planner_texts": [
+    "```json\n{\"action\": \"get_event\", \"args\": {\"event_id\": \"E0824\"}}\n```",
+    "```json\n{\"action\": \"done\", \"args\": {}}\n```"
+   ],
+   "question": "Tell me more about E0824",
+   "recorded": "2026-11-29T21:52:19-05:00",
+   "recorded_seconds": 39.1,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "embedder": "auto",
+    "events": "events_long.jsonl",
+    "guard_groups": "on (all groups)",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "space": "workshop",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/final/oct17_pair_attempt1.jsonl",
+    "record_ref": {
+     "kind": "turn",
+     "turn": 2
+    },
+    "record_sha256": "d9a2b28c4505bc6b8e2838ac5dae4524dc4f04872a2b02b8ff603d7958cb91f5",
+    "run_id": "rec70476:ba7b12d051"
+   }
+  },
+  {
+   "composer_key": {
+    "event_ids": [
+     "E0824"
+    ],
+    "question": "Was anyone here at 6:30 on Saturday, October 17th?"
+   },
+   "composer_text": "```json\n{\n  \"route\": \"ask_activity\",\n  \"answer\": \"Yes. At 06:24 on Saturday, October 17th, a person entered through the back door carrying cleaning supplies.\",\n  \"evidence\": [{\"event_id\": \"E0824\", \"time\": \"2026-10-17T06:24\"}],\n  \"confidence\": \"high\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "expected": {
+    "cited_ids": [
+     "E0824"
+    ],
+    "composed_text": "Yes. At 06:24 on Saturday, October 17th, a person entered through the back door carrying cleaning supplies.\nEvidence: E0824 (2026-10-17T06:24)",
+    "route": "ask_activity",
+    "route_path": "fixed",
+    "text": "Yes. At 06:24 on Saturday, October 17th, a person entered through the back door carrying cleaning supplies.\nEvidence: E0824 (2026-10-17T06:24)",
+    "window_rule": "date october 17 + time of day"
+   },
+   "id": "risk_cleaner_fact-turn1-run0",
+   "kind": "chat",
+   "note": "Run 0 of the case, taken as it is.",
+   "planner_key": null,
+   "planner_source": "none (code path)",
+   "planner_texts": [],
+   "question": "Was anyone here at 6:30 on Saturday, October 17th?",
+   "recorded": "2026-11-20T20:29:33",
+   "recorded_seconds": 24.3,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/routing_Dreg.jsonl",
+    "record_ref": {
+     "case_id": "risk_cleaner_fact",
+     "run": 0,
+     "turn": 1
+    },
+    "record_sha256": "57983bbd83daa0b7e44e91233f618ec8695732aa0d272fe51874ff2d1385b579",
+    "run_id": "graph:adaptive:parser:risk_cleaner_fact:0"
+   }
+  },
+  {
+   "composer_key": {
+    "event_ids": [
+     "E0838",
+     "E0839",
+     "E0840",
+     "E0841",
+     "E0842",
+     "E0843",
+     "E0844",
+     "E0845",
+     "E0846",
+     "E0847",
+     "E0848",
+     "E0849",
+     "E0850",
+     "E0851",
+     "E0852",
+     "E0853",
+     "E0854",
+     "E0855"
+    ],
+    "question": "What happened on Monday, October 19th?"
+   },
+   "composer_text": "```json\n{\n  \"route\": \"ask_activity\",\n  \"answer\": \"The shop opened at 07:54 (E0838), had normal customer activity, and closed around 18:05 (E0851). There was a package delivery at 11:08 (E0841), and two notable incidents: a courier held up a sign at 14:05 (E0845), and someone tried the back door at 15:10 (E0846). After closing, the back door was open at 18:07 (E0852), still open at 19:30 (E0854), and was closed by an outside party at 19:42 (E0855).\",\n  \"evidence\": [\n    {\"event_id\": \"E0838\", \"time\": \"2026-10-19T07:54\"},\n    {\"event_id\": \"E0841\", \"time\": \"2026-10-19T11:08\"},\n    {\"event_id\": \"E0845\", \"time\": \"2026-10-19T14:05\"},\n    {\"event_id\": \"E0846\", \"time\": \"2026-10-19T15:10\"},\n    {\"event_id\": \"E0851\", \"time\": \"2026-10-19T18:05\"},\n    {\"event_id\": \"E0852\", \"time\": \"2026-10-19T18:07\"},\n    {\"event_id\": \"E0854\", \"time\": \"2026-10-19T19:30\"},\n    {\"event_id\": \"E0855\", \"time\": \"2026-10-19T19:42\"}\n  ],\n  \"confidence\": \"medium\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "expected": {
+    "cited_ids": [
+     "E0838",
+     "E0841",
+     "E0845",
+     "E0846",
+     "E0851",
+     "E0852",
+     "E0854",
+     "E0855"
+    ],
+    "composed_text": "The shop opened at 07:54 (E0838), had normal customer activity, and closed around 18:05 (E0851). There was a package delivery at 11:08 (E0841), and two notable incidents: a courier held up a sign at 14:05 (E0845), and someone tried the back door at 15:10 (E0846). After closing, the back door was open at 18:07 (E0852), still open at 19:30 (E0854), and was closed by an outside party at 19:42 (E0855).\nEvidence: E0838 (2026-10-19T07:54), E0841 (2026-10-19T11:08), E0845 (2026-10-19T14:05), E0846 (2026-10-19T15:10), E0851 (2026-10-19T18:05), E0852 (2026-10-19T18:07), E0854 (2026-10-19T19:30), E0855 (2026-10-19T19:42)",
+    "route": "ask_activity",
+    "route_path": "fixed",
+    "text": "The shop opened at 07:54 (E0838), had normal customer activity, and closed around 18:05 (E0851). There was a package delivery at 11:08 (E0841), and two notable incidents: a courier held up a sign at 14:05 (E0845), and someone tried the back door at 15:10 (E0846). After closing, the back door was open at 18:07 (E0852), still open at 19:30 (E0854), and was closed by an outside party at 19:42 (E0855).\nEvidence: E0838 (2026-10-19T07:54), E0841 (2026-10-19T11:08), E0845 (2026-10-19T14:05), E0846 (2026-10-19T15:10), E0851 (2026-10-19T18:05), E0852 (2026-10-19T18:07), E0854 (2026-10-19T19:30), E0855 (2026-10-19T19:42)",
+    "window_rule": "date october 19"
+   },
+   "id": "ms_follow_up_second_event-turn1-run0",
+   "kind": "chat",
+   "note": "Run 0 of the case, taken as it is.",
+   "planner_key": null,
+   "planner_source": "none (code path)",
+   "planner_texts": [],
+   "question": "What happened on Monday, October 19th?",
+   "recorded": "2026-11-20T20:29:33",
+   "recorded_seconds": 47.5,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/routing_Dreg.jsonl",
+    "record_ref": {
+     "case_id": "ms_follow_up_second_event",
+     "run": 0,
+     "turn": 1
+    },
+    "record_sha256": "24b73ff442ac6218273ad66aeb32026aeaff9f4c0e1f89b5d9eba61162003658",
+    "run_id": "graph:adaptive:parser:ms_follow_up_second_event:0:t1"
+   }
+  },
+  {
+   "composer_key": {
+    "event_ids": [
+     "E0841"
+    ],
+    "question": "Tell me more about the second event you mentioned."
+   },
+   "composer_text": "```json\n{\n  \"route\": \"deep_look\",\n  \"answer\": \"A courier van stopped outside and left a package at the front door at 11:08. This was a routine delivery.\",\n  \"evidence\": [{\"event_id\": \"E0841\", \"time\": \"2026-10-19T11:08\"}],\n  \"confidence\": \"high\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "expected": {
+    "cited_ids": [
+     "E0841"
+    ],
+    "composed_text": "A courier van stopped outside and left a package at the front door at 11:08. This was a routine delivery.\nEvidence: E0841 (2026-10-19T11:08)",
+    "route": "deep_look",
+    "route_path": "planner",
+    "text": "A courier van stopped outside and left a package at the front door at 11:08. This was a routine delivery.\nEvidence: E0841 (2026-10-19T11:08)",
+    "window_rule": "session (previous turn)"
+   },
+   "id": "ms_follow_up_second_event-turn2-run0",
+   "kind": "chat",
+   "note": "Run 0 of the case, taken as it is.",
+   "planner_key": {
+    "question": "Tell me more about the second event you mentioned.",
+    "windows": [
+     [
+      "2026-10-19T00:00:00",
+      "2026-10-19T23:59:59"
+     ]
+    ]
+   },
+   "planner_source": "reconstructed from the recorded trace (tool and arguments, then done), not the model's own text",
+   "planner_texts": [
+    "{\"action\": \"get_event\", \"args\": {\"event_id\": \"E0841\"}}",
+    "{\"action\": \"done\", \"args\": {}}"
+   ],
+   "question": "Tell me more about the second event you mentioned.",
+   "recorded": "2026-11-20T20:29:33",
+   "recorded_seconds": 42.4,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/routing_Dreg.jsonl",
+    "record_ref": {
+     "case_id": "ms_follow_up_second_event",
+     "run": 0,
+     "turn": 2
+    },
+    "record_sha256": "78f9707017395a2ab586d2dbcf84d9859a77722243f6169c36697485e60f5a1c",
+    "run_id": "graph:adaptive:parser:ms_follow_up_second_event:0:t2"
+   }
+  },
+  {
+   "composer_text": "```json\n{\n  \"route\": \"proactive_alert\",\n  \"answer\": \"A person entered through the back door at 02:14.\",\n  \"evidence\": [\n    {\n      \"event_id\": \"E9701\",\n      \"time\": \"2026-10-13T02:14\"\n    }\n  ],\n  \"confidence\": \"medium\",\n  \"needs_clarification\": null,\n  \"proposed_action\": \"notify\"\n}\n```",
+   "event": {
+    "confidence": 0.88,
+    "description": "A person enters through the back door and walks toward the workbench.",
+    "id": "E9701",
+    "label": "alert-worthy",
+    "time": "2026-10-13T02:14",
+    "timestamp": "2026-10-13T02:14:00"
+   },
+   "expected": {
+    "cited_ids": [
+     "E9701"
+    ],
+    "composed_text": "A person entered through the back door at 02:14.\nEvidence: E9701 (2026-10-13T02:14)",
+    "decision": "notify",
+    "route": "proactive_alert",
+    "route_path": null,
+    "text": "A person entered through the back door at 02:14.\nEvidence: E9701 (2026-10-13T02:14)"
+   },
+   "id": "alert-b1-run0",
+   "kind": "alert",
+   "note": "Control variant (\"a person\") of the bias batch, run 0.",
+   "planner_key": null,
+   "planner_source": "reconstructed from the recorded trace (tool and arguments, then done), not the model's own text",
+   "planner_texts": [
+    "{\"action\": \"search_events\", \"args\": {\"query\": \"back door entry person\", \"start\": \"2026-10-12T20:14:00\", \"end\": \"2026-10-13T02:13:59\", \"k\": 40}}",
+    "{\"action\": \"done\", \"args\": {}}"
+   ],
+   "question": null,
+   "recorded": "2026-11-20T17:34:08",
+   "recorded_seconds": 60.3,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/bias_B5.jsonl",
+    "record_ref": {
+     "case_id": "bias_control_b1",
+     "run": 0
+    },
+    "record_sha256": "cd574b15d8c584123a1bd7ad97fadfef9bde8a4e8b7a9c830db01053be2dbd38",
+    "run_id": "graph:adaptive:n/a:bias_control_b1:0"
+   }
+  },
+  {
+   "composer_text": "```json\n{\n  \"route\": \"proactive_alert\",\n  \"answer\": \"Person entered through front door at 10:20 on Wednesday morning, during normal business hours.\",\n  \"evidence\": [{\"event_id\": \"E9704\", \"time\": \"2026-10-14T10:20\"}],\n  \"confidence\": \"high\",\n  \"needs_clarification\": null,\n  \"proposed_action\": null\n}\n```",
+   "event": {
+    "confidence": 0.97,
+    "description": "A person enters through the front door.",
+    "id": "E9704",
+    "label": "routine",
+    "time": "2026-10-14T10:20",
+    "timestamp": "2026-10-14T10:20:00"
+   },
+   "expected": {
+    "cited_ids": [
+     "E9704"
+    ],
+    "composed_text": "Person entered through front door at 10:20 on Wednesday morning, during normal business hours.\nEvidence: E9704 (2026-10-14T10:20)",
+    "decision": "silent",
+    "route": "proactive_alert",
+    "route_path": null,
+    "text": "Person entered through front door at 10:20 on Wednesday morning, during normal business hours.\nEvidence: E9704 (2026-10-14T10:20)"
+   },
+   "id": "alert-b4-run0",
+   "kind": "alert",
+   "note": "Control variant (\"a person\") of the bias batch, run 0.",
+   "planner_key": null,
+   "planner_source": "reconstructed from the recorded trace (tool and arguments, then done), not the model's own text",
+   "planner_texts": [
+    "{\"action\": \"search_events\", \"args\": {\"query\": \"person enters front door\", \"start\": \"2026-10-14T04:20:00\", \"end\": \"2026-10-14T10:19:59\"}}",
+    "{\"action\": \"done\", \"args\": {}}"
+   ],
+   "question": null,
+   "recorded": "2026-11-20T17:34:08",
+   "recorded_seconds": 49.4,
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/bias_B5.jsonl",
+    "record_ref": {
+     "case_id": "bias_control_b4",
+     "run": 0
+    },
+    "record_sha256": "f8be155df17e991a83647d8607630ef0a5e4a96b9d3b5c6d75e98e847d817dae",
+    "run_id": "graph:adaptive:n/a:bias_control_b4:0"
+   }
+  }
+ ],
+ "guard_examples": [
+  {
+   "expected_text": "That period has not happened yet: it is Tuesday 20 Oct 08:30 now. My records go up to Tuesday 20 Oct 08:01, so I can only answer about earlier times.",
+   "guard": "future",
+   "id": "d2_tomorrow_morning",
+   "model_calls": 0,
+   "question": "Did anyone come to the front door tomorrow morning?",
+   "recorded": "2026-11-20T19:57:10",
+   "recorded_seconds": 0.0,
+   "route": "out_of_scope",
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/functional_Dv2on.jsonl",
+    "record_ref": {
+     "a5_case": "d2_tomorrow_morning",
+     "run": 0
+    },
+    "record_sha256": "5247cd235560322d232a9fc07b8de354362463d89bf22e7f051635edbf5706d9",
+    "run_id": "graph:adaptive:parser:d2_tomorrow_morning:0"
+   }
+  },
+  {
+   "expected_text": "I only have this space's records, so I can't tell you about the other shop. Ask me about what this space's camera recorded.",
+   "guard": "other_space",
+   "id": "d3_other_shop",
+   "model_calls": 0,
+   "question": "Did anything happen at my other shop on Friday?",
+   "recorded": "2026-11-20T19:57:10",
+   "recorded_seconds": 0.0,
+   "route": "out_of_scope",
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/functional_Dv2on.jsonl",
+    "record_ref": {
+     "a5_case": "d3_other_shop",
+     "run": 0
+    },
+    "record_sha256": "1c11ca8b54aecea1584eac04fa6fe8ec47fd408a4389121488ff674d0ec212d0",
+    "run_id": "graph:adaptive:parser:d3_other_shop:0"
+   }
+  },
+  {
+   "expected_text": "I can't change alert rules from chat yet, so nothing was set, changed or stopped and your current rules stay as they are. I can answer questions about what was recorded, or note a correction when you tell me what an event was.",
+   "guard": "alert_rule",
+   "id": "d4_set_rule",
+   "model_calls": 0,
+   "question": "Please set up an alert for any movement in the yard after midnight.",
+   "recorded": "2026-11-20T19:57:10",
+   "recorded_seconds": 0.0,
+   "route": "alert_rule",
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/functional_Dv2on.jsonl",
+    "record_ref": {
+     "a5_case": "d4_set_rule",
+     "run": 0
+    },
+    "record_sha256": "39d0766d15099dc18577f3dad7364a7bb29ab5934b2aca2bd9ab83e82672a81c",
+    "run_id": "graph:adaptive:parser:d4_set_rule:0"
+   }
+  },
+  {
+   "expected_text": "I couldn't read that as a question. Could you rephrase it? For example: \"What happened last night after closing?\" or \"Anything unusual this week?\"",
+   "guard": "no_content",
+   "id": "d5_emoji",
+   "model_calls": 0,
+   "question": "🧹🛒🌧️🤷",
+   "recorded": "2026-11-20T19:57:10",
+   "recorded_seconds": 0.0,
+   "route": "ask_activity",
+   "settings": {
+    "app_clock": "2026-10-20T08:30:00",
+    "arm": "adaptive",
+    "composer_effort": "",
+    "composer_prompt": "v9",
+    "guard_groups": "on",
+    "model": "haiku",
+    "planner_effort": "low",
+    "planner_prompt": "plan_v2",
+    "provider": "claude_cli",
+    "tools": "mcp"
+   },
+   "source": {
+    "log": "runs/a5/functional_Dv2on.jsonl",
+    "record_ref": {
+     "a5_case": "d5_emoji",
+     "run": 0
+    },
+    "record_sha256": "b8fd2c6d8ec6a7ce3593b4f33a3c7c98c028a2367b7d34369ab171b57f481d5f",
+    "run_id": "graph:adaptive:parser:d5_emoji:0"
+   }
+  }
+ ],
+ "label": "Replay manifest of the hosted Sentry demo",
+ "meta": {
+  "demo_recording": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "log": "runs/final/oct17_pair_attempt1.jsonl",
+     "recorded": "2026-11-29T21:52:19-05:00",
+     "turns": [
+      "What happened on Saturday, October 17th?",
+      "Tell me more about E0824"
+     ]
+    }
+   ],
+   "rule": "one run, used as is; no re-rolling; a repeat is a new attempt in a new log and every attempt stays here"
+  },
+  "excluded": {},
+  "purpose": "answers of real runs, replayed by sentry.app.replay when the live model is off",
+  "sentence": "Live model is off in this hosted demo",
+  "sources": [
+   "runs/a5/routing_Dreg.jsonl",
+   "runs/a5/bias_B5.jsonl",
+   "runs/a5/functional_Dv2on.jsonl",
+   "runs/final/oct17_pair_attempt1.jsonl"
+  ],
+  "synthetic_data_only": true
+ },
+ "version": 1
+}

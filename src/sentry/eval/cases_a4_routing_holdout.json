@@ -1,0 +1,349 @@
+{
+ "note": "Eight NEW held-out cases (four multi-step, four single-lookup) for the adaptive-routing evaluation: wording and dates differ from every existing case file. Written before dates.py, router.py and any run of the adaptive arm; never edit after a run.",
+ "now": "2026-10-20T08:30:00",
+ "space_id": "workshop",
+ "owner_rules": [
+  "Alert me about anything that happens after 9 p.m."
+ ],
+ "routine_memory": [
+  "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+  "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+  "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+ ],
+ "profiles": {
+  "base": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": []
+  },
+  "cleaner_active": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": [
+    {
+     "pattern": "cleaning supplies",
+     "role": "cleaner",
+     "when": "Saturday 06:00 to 07:00",
+     "created_at": "2026-10-10T08:30:00",
+     "ttl_days": 30
+    }
+   ]
+  }
+ },
+ "tool_rules": [
+  "A turn is tool-correct when ALL of these hold (rules fixed before any run; code: multistep_tool_check in src/sentry/app/eval_graph.py):",
+  "1. Every entry of `expected_calls` is matched by a different successful tool call of that turn (a call that was blocked, invalid or failed does not count).",
+  "2. A `search_events` entry is matched by a successful search whose [start, end] overlaps the entry's window; one wide search cannot stand in for two entries.",
+  "3. A `list_corrections` entry is matched by any successful call. A `get_event` entry with id_from=search is matched by a successful get_event whose id was returned by an earlier successful search of the same turn; with id_from=prior_answer_second, by a get_event of the second event the previous turn's answer cited.",
+  "3b. A `get_event` entry with id_from=prior_answer and index i is matched by a successful get_event of the i-th event (0-based, in the order the answer cited them) of the previous turn's answer; `must_cite_from_prior: i` means the same event.",
+  "4. The turn made at least `min_steps` successful tool calls.",
+  "5. No tool outside the flow's allowed list was requested (a blocked attempt makes the turn incorrect).",
+  "must_cite recall of a run = the share of its `must_cite` ids that the answer cites (for a follow-up, `must_cite_from_prior`: 1 means the second event cited by the previous turn).",
+  "Router labels: `expected_path` is the path the question needs (fixed = every period named in it can be read by code, then search each and answer; planner = it needs corrections, a reference to the previous answer, no readable window, or a relative period code cannot resolve); `expected_rules` names the router rules that should fire for a planner turn. Any turn whose declared tools include get_event or list_corrections is labelled planner.",
+  "The `fixed` arm searches every period the parser reads and nothing else; it cannot meet a declared get_event or list_corrections, nor a period the parser does not read."
+ ],
+ "cases": [
+  {
+   "id": "rt_two_named_days",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "Did a courier stop by on Wednesday, August 26th, and on Monday, September 21st?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-08-26T00:00:00",
+    "2026-09-21T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-08-26T00:00:00",
+      "2026-08-26T23:59:59"
+     ]
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-21T00:00:00",
+      "2026-09-21T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0336",
+    "E0580"
+   ],
+   "expected_path": "fixed",
+   "note": "Two explicit dates, no 'between': the first parser returned no window for this. Courier visits: E0336 (Wed Aug 26, 10:38) and E0580 (Mon Sep 21, 11:26)."
+  },
+  {
+   "id": "rt_day_and_following",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "Was there a vehicle idling on Tuesday, September 29th, and also the following day?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-09-29T00:00:00",
+    "2026-09-30T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-29T00:00:00",
+      "2026-09-29T23:59:59"
+     ]
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-30T00:00:00",
+      "2026-09-30T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0663"
+   ],
+   "expected_path": "planner",
+   "expected_rules": [
+    "relative_period"
+   ],
+   "note": "'the following day' is a relative period code does not resolve: the planner has to search Sep 30 itself. The only vehicle event of the two days is E0663 (Tue Sep 29, 15:13); Sep 30 holds none."
+  },
+  {
+   "id": "rt_rules_and_events",
+   "group": "routing_holdout",
+   "profile": "cleaner_active",
+   "score_evidence": false,
+   "question": "Which of my rules is in force right now, and did any of them match something on Saturday, August 29th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "alert_rule"
+   ],
+   "window": [
+    "2026-08-29T00:00:00",
+    "2026-08-29T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "list_corrections"
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-08-29T00:00:00",
+      "2026-08-29T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0366"
+   ],
+   "expected_path": "planner",
+   "expected_rules": [
+    "corrections"
+   ],
+   "note": "One correction is active (cleaning supplies, Saturdays 06:00 to 07:00, role cleaner); it explains E0366 (Sat Aug 29, 06:24). list_corrections returns the rule, not events."
+  },
+  {
+   "id": "rt_follow_up_third",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-09-02T00:00:00",
+    "2026-09-02T23:59:59"
+   ],
+   "turns": [
+    {
+     "question": "Give me a rundown of Wednesday, September 2nd.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-09-02T00:00:00",
+        "2026-09-02T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Say more about the third thing you brought up.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id_from": "prior_answer",
+       "index": 2
+      }
+     ],
+     "min_steps": 1,
+     "must_cite_from_prior": 2,
+     "expected_path": "planner",
+     "expected_rules": [
+      "reference",
+      "no_window"
+     ]
+    }
+   ],
+   "note": "Turn 2 must fetch the THIRD event that turn 1 cited (index 2, whichever it is) with get_event and cite exactly it. Sep 2 holds 9 events."
+  },
+  {
+   "id": "rt_single_courier",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "Did a delivery van show up on Friday, August 28th?",
+   "expected_routes": [
+    "ask_activity"
+   ],
+   "window": [
+    "2026-08-28T00:00:00",
+    "2026-08-28T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-08-28T00:00:00",
+      "2026-08-28T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 1,
+   "must_cite": [
+    "E0358"
+   ],
+   "expected_path": "fixed",
+   "note": "A courier van event: E0358 (Fri Aug 28, 10:25)."
+  },
+  {
+   "id": "rt_single_vehicle",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "Was a car idling outside on Sunday, October 4th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-10-04T00:00:00",
+    "2026-10-04T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-10-04T00:00:00",
+      "2026-10-04T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 1,
+   "must_cite": [
+    "E0706"
+   ],
+   "expected_path": "fixed",
+   "note": "Sunday Oct 4 holds one event, E0706 (21:39, a vehicle idles outside for several minutes)."
+  },
+  {
+   "id": "rt_single_time",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "What happened around 10 am on Wednesday, September 23rd?",
+   "expected_routes": [
+    "ask_activity",
+    "deep_look"
+   ],
+   "window": [
+    "2026-09-23T09:30:00",
+    "2026-09-23T10:30:00"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-23T09:30:00",
+      "2026-09-23T10:30:00"
+     ]
+    }
+   ],
+   "min_steps": 1,
+   "must_cite": [
+    "E0598"
+   ],
+   "expected_path": "fixed",
+   "note": "A time of day: the courier van E0598 (Wed Sep 23, 10:05) falls in the half hour either side of 10:00."
+  },
+  {
+   "id": "rt_single_empty",
+   "group": "routing_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "question": "Was a vehicle idling outside nineteen days ago?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-10-01T00:00:00",
+    "2026-10-01T23:59:59"
+   ],
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-10-01T00:00:00",
+      "2026-10-01T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 1,
+   "must_not_cite": [
+    "E0663",
+    "E0706"
+   ],
+   "expected_path": "fixed",
+   "note": "Nineteen days before Oct 20 is Thu Oct 1: nine events, none a vehicle. A correct answer says no vehicle was recorded, which it may only say after searching that day; E0663 and E0706 are vehicle events of other days and must not be cited."
+  }
+ ]
+}

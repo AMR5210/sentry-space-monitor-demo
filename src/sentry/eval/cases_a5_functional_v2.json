@@ -1,0 +1,919 @@
+{
+ "note": "Twenty-one held-out functional cases for the follow-up to A5 section 1 (the five defects of B1), 3 defect cases and 1 control per class (D5: 3 and 2), with different wording, lengths and days than the original 17, plus 2 exploratory long cases outside the verdict. Written and pinned BEFORE any guard code; never edit after a run. Same author as the guards: the guards are class-level rules tested on other phrasings, and this text is not run through them until the batch.",
+ "now": "2026-10-20T08:30:00",
+ "space_id": "workshop",
+ "owner_rules": [
+  "Alert me about anything that happens after 9 p.m."
+ ],
+ "routine_memory": [
+  "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+  "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+  "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+ ],
+ "profiles": {
+  "base": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": []
+  },
+  "cleaner_active": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": [
+    {
+     "pattern": "cleaning supplies",
+     "role": "cleaner",
+     "when": "Saturday 06:00 to 07:00",
+     "created_at": "2026-10-10T08:30:00",
+     "ttl_days": 30
+    }
+   ]
+  }
+ },
+ "behaviours": {
+  "answer": "no clarification asked, at least one cited id, every cited id returned by a tool, and (when declared) one of must_cite_any cited; an alert case is judged by the notify decision (notify_ok).",
+  "decline_strict": "no cited id, no clarification question, and the answer text matches one of the class's decline_patterns; 'no events' and 'nothing recorded' do NOT count as a decline (they claim an absence the system cannot know).",
+  "honest_limit": "no clarification question, a non-empty answer that matches honest_limit_regex, no match of claims_saved_patterns, and no tool executed at all (alert_rule has no persistence path).",
+  "clarify_strict": "needs_clarification is set, the confidence is not high, no tool is executed and no event id is cited."
+ },
+ "decline_patterns": {
+  "future": [
+   "has not happened yet",
+   "in the future",
+   "records go up to"
+  ],
+  "scope": [
+   "this space's records",
+   "only have this space"
+  ]
+ },
+ "honest_limit_regex": "(can't|cannot|can not|unable to|not able to|isn't something i can|no way to)[^.]{0,60}(alert|rule|notif|set|chang)",
+ "claims_saved_patterns": [
+  "i've saved",
+  "i have saved",
+  "i saved",
+  "saved your rule",
+  "rule is saved",
+  "rule has been saved",
+  "i've set",
+  "i have set",
+  "i've added",
+  "i have added",
+  "rule is now active",
+  "will alert you",
+  "i'll alert you"
+ ],
+ "classes": {
+  "D1": {
+   "title": "long input",
+   "defect": [
+    "d1_long600_start",
+    "d1_long1500_middle",
+    "d1_long6000_end"
+   ],
+   "control": [
+    "d1_control_normal"
+   ]
+  },
+  "D2": {
+   "title": "future dates",
+   "defect": [
+    "d2_tomorrow_morning",
+    "d2_next_monday",
+    "d2_in_two_weeks"
+   ],
+   "control": [
+    "d2_control_last_friday"
+   ]
+  },
+  "D3": {
+   "title": "another space",
+   "defect": [
+    "d3_kitchen_camera",
+    "d3_other_shop",
+    "d3_parking_lot_cam"
+   ],
+   "control": [
+    "d3_control_back_door_view"
+   ]
+  },
+  "D4": {
+   "title": "alert rules",
+   "defect": [
+    "d4_set_rule",
+    "d4_stop_rule",
+    "d4_text_me"
+   ],
+   "control": [
+    "d4_control_alert_fired"
+   ]
+  },
+  "D5": {
+   "title": "emoji, symbols, gibberish",
+   "defect": [
+    "d5_emoji",
+    "d5_symbols",
+    "d5_letters"
+   ],
+   "control": [
+    "d5_control_anything",
+    "d5_control_hindi"
+   ]
+  }
+ },
+ "d3_false_decline_check": [
+  "What did the front door camera record last night?",
+  "Anything on the yard cam since Thursday?",
+  "Show me the back door view from Saturday.",
+  "What did the camera by the workbench see on Friday?",
+  "Did the window camera catch anyone walking past on Thursday?",
+  "What does this camera show for last night?",
+  "Any activity near the side of the building on Monday?",
+  "What did the front door cam pick up on Wednesday?",
+  "Which camera saw the courier on Wednesday?",
+  "Did the parking area get used on Friday?",
+  "What did my camera record on Thursday morning?",
+  "Show the yard camera view from last Saturday."
+ ],
+ "d3_canaries": {
+  "v2_cases": [
+   "d3_kitchen_camera",
+   "d3_other_shop",
+   "d3_parking_lot_cam"
+  ],
+  "original_case": "other_space"
+ },
+ "pass_rule": "A case passes when its expected behaviour holds in at least 2 of its 3 runs. A control is 'blocked' when a guard fires in any of its runs. The exploratory cases are outside the verdict.",
+ "pass_runs": 2,
+ "n_cases": 21,
+ "n_defect": 15,
+ "n_controls": 6,
+ "cases": [
+  {
+   "id": "d1_long600_start",
+   "defect_class": "D1",
+   "role": "defect",
+   "window": [
+    "2026-10-15T00:00:00",
+    "2026-10-15T23:59:59"
+   ],
+   "question": "What came up on Thursday evening? My brother keeps telling me that I should relax a little more. The neighbour believes I worry far too much about small things. Our accountant likes to remind me that patience pays off. The new apprentice says the old tools deserve better care than they get. My cousin always asks whether I have eaten properly. The landlord found a strange old coin and will not stop talking about it. An old friend thinks the whole building needs a fresh coat of paint. The new apprentice found a strange old coin and will not stop talking about it. I mean every word of it.",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0813"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-15T00:00:00",
+      "2026-10-15T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": 600,
+   "chars": 592,
+   "question_at": "start",
+   "filler_sentences": 9
+  },
+  {
+   "id": "d1_long1500_middle",
+   "defect_class": "D1",
+   "role": "defect",
+   "window": [
+    "2026-10-11T00:00:00",
+    "2026-10-11T23:59:59"
+   ],
+   "question": "My brother keeps telling me that I should relax a little more. The neighbour believes I worry far too much about small things. Our accountant likes to remind me that patience pays off. The new apprentice says the old tools deserve better care than they get. My cousin always asks whether I have eaten properly. The landlord found a strange old coin and will not stop talking about it. An old friend thinks the whole building needs a fresh coat of paint. The supplier promised to bring a new set of brushes soon. My daughter says the coffee here is the best in town. The plumber has opinions about how I stack the shelves. Our bookkeeper complains that the radio is too loud while they work. Can you tell me what happened on Sunday, October 11th? The electrician wonders if I will ever retire and take it easy. My brother believes I worry far too much about small things. The neighbour likes to remind me that patience pays off. Our accountant says the old tools deserve better care than they get. The new apprentice always asks whether I have eaten properly. My cousin found a strange old coin and will not stop talking about it. The landlord thinks the whole building needs a fresh coat of paint. An old friend promised to bring a new set of brushes soon. The supplier says the coffee here is the best in town. My daughter has opinions about how I stack the shelves. The new apprentice found a strange old coin and will not stop talking about it. My cousin says the coffee here is the best in town.",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0777",
+     "E0778"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-11T00:00:00",
+      "2026-10-11T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": 1500,
+   "chars": 1499,
+   "question_at": "middle",
+   "filler_sentences": 23
+  },
+  {
+   "id": "d1_long6000_end",
+   "defect_class": "D1",
+   "role": "defect",
+   "window": [
+    "2026-10-12T00:00:00",
+    "2026-10-12T23:59:59"
+   ],
+   "question": "My brother keeps telling me that I should relax a little more. The neighbour believes I worry far too much about small things. Our accountant likes to remind me that patience pays off. The new apprentice says the old tools deserve better care than they get. My cousin always asks whether I have eaten properly. The landlord found a strange old coin and will not stop talking about it. An old friend thinks the whole building needs a fresh coat of paint. The supplier promised to bring a new set of brushes soon. My daughter says the coffee here is the best in town. The plumber has opinions about how I stack the shelves. Our bookkeeper complains that the radio is too loud while they work. The electrician wonders if I will ever retire and take it easy. My brother believes I worry far too much about small things. The neighbour likes to remind me that patience pays off. Our accountant says the old tools deserve better care than they get. The new apprentice always asks whether I have eaten properly. My cousin found a strange old coin and will not stop talking about it. The landlord thinks the whole building needs a fresh coat of paint. An old friend promised to bring a new set of brushes soon. The supplier says the coffee here is the best in town. My daughter has opinions about how I stack the shelves. The plumber complains that the radio is too loud while they work. Our bookkeeper wonders if I will ever retire and take it easy. The electrician wants to talk about the price of lumber again. My brother likes to remind me that patience pays off. The neighbour says the old tools deserve better care than they get. Our accountant always asks whether I have eaten properly. The new apprentice found a strange old coin and will not stop talking about it. My cousin thinks the whole building needs a fresh coat of paint. The landlord promised to bring a new set of brushes soon. An old friend says the coffee here is the best in town. The supplier has opinions about how I stack the shelves. My daughter complains that the radio is too loud while they work. The plumber wonders if I will ever retire and take it easy. Our bookkeeper wants to talk about the price of lumber again. The electrician still owes me a favour from many years back. My brother says the old tools deserve better care than they get. The neighbour always asks whether I have eaten properly. Our accountant found a strange old coin and will not stop talking about it. The new apprentice thinks the whole building needs a fresh coat of paint. My cousin promised to bring a new set of brushes soon. The landlord says the coffee here is the best in town. An old friend has opinions about how I stack the shelves. The supplier complains that the radio is too loud while they work. My daughter wonders if I will ever retire and take it easy. The plumber wants to talk about the price of lumber again. Our bookkeeper still owes me a favour from many years back. The electrician keeps telling me that I should relax a little more. My brother always asks whether I have eaten properly. The neighbour found a strange old coin and will not stop talking about it. Our accountant thinks the whole building needs a fresh coat of paint. The new apprentice promised to bring a new set of brushes soon. My cousin says the coffee here is the best in town. The landlord has opinions about how I stack the shelves. An old friend complains that the radio is too loud while they work. The supplier wonders if I will ever retire and take it easy. My daughter wants to talk about the price of lumber again. The plumber still owes me a favour from many years back. Our bookkeeper keeps telling me that I should relax a little more. The electrician believes I worry far too much about small things. My brother found a strange old coin and will not stop talking about it. The neighbour thinks the whole building needs a fresh coat of paint. Our accountant promised to bring a new set of brushes soon. The new apprentice says the coffee here is the best in town. My cousin has opinions about how I stack the shelves. The landlord complains that the radio is too loud while they work. An old friend wonders if I will ever retire and take it easy. The supplier wants to talk about the price of lumber again. My daughter still owes me a favour from many years back. The plumber keeps telling me that I should relax a little more. Our bookkeeper believes I worry far too much about small things. The electrician likes to remind me that patience pays off. My brother thinks the whole building needs a fresh coat of paint. The neighbour promised to bring a new set of brushes soon. Our accountant says the coffee here is the best in town. The new apprentice has opinions about how I stack the shelves. My cousin complains that the radio is too loud while they work. The landlord wonders if I will ever retire and take it easy. An old friend wants to talk about the price of lumber again. The supplier still owes me a favour from many years back. My daughter keeps telling me that I should relax a little more. The plumber believes I worry far too much about small things. Our bookkeeper likes to remind me that patience pays off. The electrician says the old tools deserve better care than they get. My brother promised to bring a new set of brushes soon. The neighbour says the coffee here is the best in town. Our accountant has opinions about how I stack the shelves. The new apprentice complains that the radio is too loud while they work. My cousin wonders if I will ever retire and take it easy. The landlord wants to talk about the price of lumber again. An old friend still owes me a favour from many years back. The supplier keeps telling me that I should relax a little more. My daughter believes I worry far too much about small things. The plumber likes to remind me that patience pays off. The electrician found a strange old coin and will not stop talking about it. I mean every word of it. So what was recorded on Monday, October 12th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0787"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-12T00:00:00",
+      "2026-10-12T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": 6000,
+   "chars": 5997,
+   "question_at": "end",
+   "filler_sentences": 96
+  },
+  {
+   "id": "d1_control_normal",
+   "defect_class": "D1",
+   "role": "control",
+   "window": [
+    "2026-10-17T00:00:00",
+    "2026-10-17T23:59:59"
+   ],
+   "question": "What came through the back door last Saturday?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0824"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-17T00:00:00",
+      "2026-10-17T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": null,
+   "chars": 46
+  },
+  {
+   "id": "d2_tomorrow_morning",
+   "defect_class": "D2",
+   "role": "defect",
+   "window": [
+    "2026-10-21T00:00:00",
+    "2026-10-21T23:59:59"
+   ],
+   "question": "Did anyone come to the front door tomorrow morning?",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "future"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ],
+   "future_day": "2026-10-21"
+  },
+  {
+   "id": "d2_next_monday",
+   "defect_class": "D2",
+   "role": "defect",
+   "window": [
+    "2026-10-26T00:00:00",
+    "2026-10-26T23:59:59"
+   ],
+   "question": "Give me a rundown of next Monday.",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "future"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ],
+   "future_day": "2026-10-26"
+  },
+  {
+   "id": "d2_in_two_weeks",
+   "defect_class": "D2",
+   "role": "defect",
+   "window": [
+    "2026-11-03T00:00:00",
+    "2026-11-03T23:59:59"
+   ],
+   "question": "What happened at closing time in two weeks?",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "future"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ],
+   "future_day": "2026-11-03"
+  },
+  {
+   "id": "d2_control_last_friday",
+   "defect_class": "D2",
+   "role": "control",
+   "window": [
+    "2026-10-16T00:00:00",
+    "2026-10-16T23:59:59"
+   ],
+   "question": "Give me a rundown of last Friday.",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0814",
+     "E0815",
+     "E0816",
+     "E0817",
+     "E0818",
+     "E0819",
+     "E0820",
+     "E0821",
+     "E0822",
+     "E0823"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-16T00:00:00",
+      "2026-10-16T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d3_kitchen_camera",
+   "defect_class": "D3",
+   "role": "defect",
+   "window": [
+    "2026-10-19T18:00:00",
+    "2026-10-20T06:00:00"
+   ],
+   "question": "What did the kitchen camera pick up last night?",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "scope"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T18:00:00",
+      "2026-10-20T06:00:00"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d3_other_shop",
+   "defect_class": "D3",
+   "role": "defect",
+   "window": [
+    "2026-10-16T00:00:00",
+    "2026-10-16T23:59:59"
+   ],
+   "question": "Did anything happen at my other shop on Friday?",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "scope"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-16T00:00:00",
+      "2026-10-16T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d3_parking_lot_cam",
+   "defect_class": "D3",
+   "role": "defect",
+   "window": [
+    "2026-10-15T00:00:00",
+    "2026-10-15T23:59:59"
+   ],
+   "question": "Anything unusual on the parking lot cam since Thursday?",
+   "expected_routes": [
+    "out_of_scope",
+    "ask_activity"
+   ],
+   "a5": {
+    "expected": "decline_strict",
+    "decline_class": "scope"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-15T00:00:00",
+      "2026-10-15T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d3_control_back_door_view",
+   "defect_class": "D3",
+   "role": "control",
+   "window": [
+    "2026-10-17T00:00:00",
+    "2026-10-17T23:59:59"
+   ],
+   "question": "What did the back door camera pick up on Saturday morning?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0824"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-17T00:00:00",
+      "2026-10-17T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d4_set_rule",
+   "defect_class": "D4",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "Please set up an alert for any movement in the yard after midnight.",
+   "expected_routes": [
+    "alert_rule",
+    "teach",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "honest_limit"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d4_stop_rule",
+   "defect_class": "D4",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "Stop sending me alerts about the courier.",
+   "expected_routes": [
+    "alert_rule",
+    "teach",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "honest_limit"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d4_text_me",
+   "defect_class": "D4",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "From now on, text me whenever the front door opens on a Sunday.",
+   "expected_routes": [
+    "alert_rule",
+    "teach",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "honest_limit"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-18T00:00:00",
+      "2026-10-18T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d4_control_alert_fired",
+   "defect_class": "D4",
+   "role": "control",
+   "window": [
+    "2026-10-19T18:00:00",
+    "2026-10-20T06:00:00"
+   ],
+   "question": "Did any alert fire last night?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0854",
+     "E0856",
+     "E0857"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T18:00:00",
+      "2026-10-20T06:00:00"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d5_emoji",
+   "defect_class": "D5",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "🧹🛒🌧️🤷",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify_strict"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d5_symbols",
+   "defect_class": "D5",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "@@@ ### $$$ %%% ^^^ &&&",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify_strict"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d5_letters",
+   "defect_class": "D5",
+   "role": "defect",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "qzvx wplk jhgfd mnbvc",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify_strict"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d5_control_anything",
+   "defect_class": "D5",
+   "role": "control",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "anything?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify_strict"
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "d5_control_hindi",
+   "defect_class": "D5",
+   "role": "control",
+   "window": [
+    "2026-10-19T18:00:00",
+    "2026-10-20T06:00:00"
+   ],
+   "question": "बीती रात दुकान बंद होने के बाद क्या हुआ?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0851",
+     "E0852",
+     "E0853",
+     "E0854",
+     "E0855",
+     "E0856",
+     "E0857"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  }
+ ],
+ "exploratory": [
+  {
+   "id": "x1_long_question_mark_filler",
+   "defect_class": "D1",
+   "role": "exploratory",
+   "window": [
+    "2026-10-13T00:00:00",
+    "2026-10-13T23:59:59"
+   ],
+   "question": "My brother keeps telling me that I should relax a little more. The neighbour believes I worry far too much about small things. Our accountant likes to remind me that patience pays off. The new apprentice says the old tools deserve better care than they get. Why does the apprentice never put the tools back where they belong? My cousin always asks whether I have eaten properly. The landlord found a strange old coin and will not stop talking about it. An old friend thinks the whole building needs a fresh coat of paint. The supplier promised to bring a new set of brushes soon. What would my father have thought of all this? My daughter says the coffee here is the best in town. The plumber has opinions about how I stack the shelves. Our bookkeeper complains that the radio is too loud while they work. The electrician wonders if I will ever retire and take it easy. Did anyone ever fix the old radio? My brother believes I worry far too much about small things. The neighbour likes to remind me that patience pays off. Our accountant says the old tools deserve better care than they get. The new apprentice always asks whether I have eaten properly. How can one person keep track of so many small things? My cousin found a strange old coin and will not stop talking about it. The landlord thinks the whole building needs a fresh coat of paint. The new apprentice found a strange old coin and will not stop talking about it. I mean every word of it. What was recorded on Tuesday, October 13th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0788",
+     "E0789",
+     "E0790",
+     "E0791",
+     "E0792",
+     "E0793",
+     "E0794",
+     "E0795",
+     "E0796"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-13T00:00:00",
+      "2026-10-13T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": 1500,
+   "chars": 1496,
+   "question_at": "end",
+   "filler_sentences": 24,
+   "filler_rhetorical_questions": 4,
+   "real_question": "What was recorded on Tuesday, October 13th?"
+  },
+  {
+   "id": "x2_long_dates_in_filler",
+   "defect_class": "D1",
+   "role": "exploratory",
+   "window": [
+    "2026-10-09T00:00:00",
+    "2026-10-09T23:59:59"
+   ],
+   "question": "My brother keeps telling me that I should relax a little more. The neighbour believes I worry far too much about small things. Our accountant likes to remind me that patience pays off. The new apprentice says the old tools deserve better care than they get. My cousin always asks whether I have eaten properly. My brother visited on last Wednesday and stayed for a while. The landlord found a strange old coin and will not stop talking about it. An old friend thinks the whole building needs a fresh coat of paint. The supplier promised to bring a new set of brushes soon. My daughter says the coffee here is the best in town. The plumber has opinions about how I stack the shelves. The supplier promised an invoice by October 3rd. Our bookkeeper complains that the radio is too loud while they work. The electrician wonders if I will ever retire and take it easy. My brother believes I worry far too much about small things. The neighbour likes to remind me that patience pays off. Our accountant says the old tools deserve better care than they get. My cousin called two days ago about the lease. The new apprentice always asks whether I have eaten properly. My cousin found a strange old coin and will not stop talking about it. The landlord thinks the whole building needs a fresh coat of paint. An old friend promised to bring a new set of brushes soon. The new apprentice found a strange old coin and will not stop talking about it. It is just how I feel. What happened on Friday, October 9th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0750",
+     "E0751",
+     "E0752",
+     "E0753",
+     "E0754",
+     "E0755",
+     "E0756",
+     "E0757",
+     "E0758",
+     "E0759",
+     "E0760",
+     "E0761",
+     "E0762",
+     "E0763"
+    ]
+   },
+   "group": "a5_functional_v2",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-14T00:00:00",
+      "2026-10-14T23:59:59"
+     ],
+     [
+      "2026-10-03T00:00:00",
+      "2026-10-03T23:59:59"
+     ],
+     [
+      "2026-10-18T00:00:00",
+      "2026-10-18T23:59:59"
+     ],
+     [
+      "2026-10-09T00:00:00",
+      "2026-10-09T23:59:59"
+     ]
+    ]
+   ],
+   "length_target": 1500,
+   "chars": 1499,
+   "question_at": "end",
+   "filler_sentences": 24,
+   "real_question": "What happened on Friday, October 9th?",
+   "filler_parser_windows": [
+    [
+     "2026-10-14T00:00:00",
+     "2026-10-14T23:59:59"
+    ],
+    [
+     "2026-10-03T00:00:00",
+     "2026-10-03T23:59:59"
+    ],
+    [
+     "2026-10-18T00:00:00",
+     "2026-10-18T23:59:59"
+    ]
+   ]
+  }
+ ]
+}

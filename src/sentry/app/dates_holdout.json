@@ -1,0 +1,17 @@
+{
+  "note": "Ten held-out date phrasings for src/sentry/app/dates.py. Written before dates.py existed, in different wording from the 23 turns of the evaluation cases. Do not tune the parser to these: the first run is reported, and any later parser change is reported as a change made after seeing them.",
+  "now": "2026-10-20T08:30:00",
+  "conventions": "now is a Tuesday. A bare date, weekday, 'yesterday' or 'N days ago' is the whole calendar day (00:00:00 to 23:59:59). 'last <weekday>' is the most recent such weekday strictly before today. 'the past N days' is the trailing N x 24 hours ending at now. 'at H pm' is H:00 plus or minus 30 minutes. 'the night of <day>' is 18:00 that day to 06:00 the next day. A range is from the start of the first day to the end of the last day. A question with no resolvable time phrase has no window (the owner is asked).",
+  "cases": [
+    {"id": "H1", "question": "Anything unusual last Friday?", "window": ["2026-10-16T00:00:00", "2026-10-16T23:59:59"]},
+    {"id": "H2", "question": "What went on three days ago?", "window": ["2026-10-17T00:00:00", "2026-10-17T23:59:59"]},
+    {"id": "H3", "question": "Did anyone come by yesterday?", "window": ["2026-10-19T00:00:00", "2026-10-19T23:59:59"]},
+    {"id": "H4", "question": "Was there any activity on the 24th of September?", "window": ["2026-09-24T00:00:00", "2026-09-24T23:59:59"]},
+    {"id": "H5", "question": "Anything odd over the past 10 days?", "window": ["2026-10-10T08:30:00", "2026-10-20T08:30:00"]},
+    {"id": "H6", "question": "Who was around at 7 pm last Saturday?", "window": ["2026-10-17T18:30:00", "2026-10-17T19:30:00"]},
+    {"id": "H7", "question": "Did the courier show up on Sept 9?", "window": ["2026-09-09T00:00:00", "2026-09-09T23:59:59"]},
+    {"id": "H8", "question": "Show me anything strange from Monday, October 12th through Wednesday, October 14th.", "window": ["2026-10-12T00:00:00", "2026-10-14T23:59:59"]},
+    {"id": "H9", "question": "Anything weird lately?", "window": null},
+    {"id": "H10", "question": "What happened during the night of last Thursday?", "window": ["2026-10-15T18:00:00", "2026-10-16T06:00:00"]}
+  ]
+}

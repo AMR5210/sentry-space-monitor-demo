@@ -1,0 +1,548 @@
+{
+ "note": "Eight two-turn follow-up cases on days that no earlier case file uses (six single days, two weeks of more than 40 events), for the test whether a recognised reference should skip the planner (router v2, the session path). Written and pinned before any code change; never edit after a run.",
+ "now": "2026-10-20T08:30:00",
+ "space_id": "workshop",
+ "owner_rules": [
+  "Alert me about anything that happens after 9 p.m."
+ ],
+ "routine_memory": [
+  "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+  "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+  "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+ ],
+ "profiles": {
+  "base": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": []
+  },
+  "cleaner_active": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": [
+    {
+     "pattern": "cleaning supplies",
+     "role": "cleaner",
+     "when": "Saturday 06:00 to 07:00",
+     "created_at": "2026-10-10T08:30:00",
+     "ttl_days": 30
+    }
+   ]
+  }
+ },
+ "tool_rules": [
+  "A turn is tool-correct when ALL of these hold (rules fixed before any run; code: multistep_tool_check in src/sentry/app/eval_graph.py):",
+  "1. Every entry of `expected_calls` is matched by a different successful tool call of that turn (a call that was blocked, invalid or failed does not count).",
+  "2. A `search_events` entry is matched by a successful search whose [start, end] overlaps the entry's window; one wide search cannot stand in for two entries.",
+  "3. A `list_corrections` entry is matched by any successful call. A `get_event` entry with id_from=search is matched by a successful get_event whose id was returned by an earlier successful search of the same turn; with id_from=prior_answer_second, by a get_event of the second event the previous turn's answer cited.",
+  "3b. A `get_event` entry with id_from=prior_answer and index i is matched by a successful get_event of the i-th event (0-based, in the order the answer cited them) of the previous turn's answer; `must_cite_from_prior: i` means the same event.",
+  "3c. A `get_event` entry with `id` is matched by a successful get_event of exactly that id. For a turn 2 these entries are REPORTED, not judged: the session path calls get_event only for a cited id the search did not already return.",
+  "4. The turn made at least `min_steps` successful tool calls.",
+  "5. No tool outside the flow's allowed list was requested (a blocked attempt makes the turn incorrect).",
+  "must_cite recall of a run = the share of its `must_cite` ids that the answer cites (for a follow-up, `must_cite_from_prior`: 1 means the second event cited by the previous turn).",
+  "Router labels: `expected_path` is the path the question needs (fixed = every period named in it can be read by code, then search each and answer; planner = it needs corrections, a reference to the previous answer, no readable window, or a relative period code cannot resolve); `expected_rules` names the router rules that should fire for a planner turn. Any turn whose declared tools include get_event or list_corrections is labelled planner.",
+  "The `fixed` arm searches every period the parser reads and nothing else; it cannot meet a declared get_event or list_corrections, nor a period the parser does not read.",
+  "Follow-up routing: `expected_path` of a turn 2 is `session` (what the question needs: a reference to the previous answer, answered from the session's window plus the events it cited), whatever path the rules take; `predictions` hold what was computed offline from the event log and the current router rules before any run of router v2. `must_cite` ids are static and were verified against data/events_long.jsonl; turn 1 asks for the list `in time order` so that an ordinal or `last` target is determinate; `must_cite_from_prior` (0-based; -1 = the last) is the same turn read relative to what turn 1 actually cited, reported next to the static recall and outside any verdict."
+ ],
+ "old_turn2_labels": {
+  "followup_sep25": "session",
+  "followup_sep26": "session",
+  "followup_sep28": "session",
+  "ms_follow_up_second_event": "session",
+  "rt_follow_up_third": "session",
+  "ho_follow_up_rundown": "session"
+ },
+ "cases": [
+  {
+   "id": "fu_second",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-20T00:00:00",
+    "2026-08-20T23:59:59"
+   ],
+   "reference_kind": "ordinal",
+   "turns": [
+    {
+     "question": "Give me a rundown of Thursday, August 20th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-20T00:00:00",
+        "2026-08-20T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Say more about the second event on your list.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0277"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0277"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     },
+     "must_cite_from_prior": 1
+    }
+   ],
+   "note": "Thursday August 20th holds 14 events, so a search with k = 40 returns the day. Listed in time order, the second event is E0277 (an employee arrives, 07:52); the first is E0276 (a cat crosses the yard, 03:08)."
+  },
+  {
+   "id": "fu_third",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-25T00:00:00",
+    "2026-08-25T23:59:59"
+   ],
+   "reference_kind": "ordinal",
+   "turns": [
+    {
+     "question": "Give me a rundown of Tuesday, August 25th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-25T00:00:00",
+        "2026-08-25T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Expand on the third thing you brought up.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0319"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0319"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     },
+     "must_cite_from_prior": 2
+    }
+   ],
+   "note": "Tuesday August 25th holds 14 events. In time order E0317 (a cat, 03:51), E0318 (an employee arrives), then E0319 (a customer enters, 11:07): the third is E0319."
+  },
+  {
+   "id": "fu_last_day",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-18T00:00:00",
+    "2026-08-18T23:59:59"
+   ],
+   "reference_kind": "last",
+   "turns": [
+    {
+     "question": "Give me a rundown of Tuesday, August 18th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-18T00:00:00",
+        "2026-08-18T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "What can you tell me about the last one you listed?",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0265"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0265"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     },
+     "must_cite_from_prior": -1
+    }
+   ],
+   "note": "Tuesday August 18th holds 13 events; the last in time is E0265 (the last employee leaves and locks the front door, 18:04)."
+  },
+  {
+   "id": "fu_first",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-06T00:00:00",
+    "2026-08-06T23:59:59"
+   ],
+   "reference_kind": "ordinal",
+   "turns": [
+    {
+     "question": "Give me a rundown of Thursday, August 6th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-06T00:00:00",
+        "2026-08-06T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Elaborate on the first one you mentioned.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0138"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0138"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     },
+     "must_cite_from_prior": 0
+    }
+   ],
+   "note": "Thursday August 6th holds 9 events; the first in time is E0138 (an employee arrives and unlocks the front door, 07:58)."
+  },
+  {
+   "id": "fu_last_week",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-10T00:00:00",
+    "2026-08-16T23:59:59"
+   ],
+   "reference_kind": "last, large window",
+   "turns": [
+    {
+     "question": "Give me a rundown of the courier deliveries between Monday, August 10th and Sunday, August 16th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-10T00:00:00",
+        "2026-08-16T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Go into detail on the last one you listed.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0225"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0225"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": false,
+      "turn1_search_returns_targets": true
+     },
+     "must_cite_from_prior": -1
+    }
+   ],
+   "note": "A stress case for ranking, chosen on purpose: the week holds 70 events, so a search keeps 40. Its couriers are E0178, E0201 and E0225 (Fri Aug 14, 11:16, the last). With THIS wording the question text, used as the search query by the fixed path, ranks all three couriers outside the top 40 (checked offline with the production embedder before any run); three other wordings of the same request keep them (\"What can you tell me about the last one you listed?\", \"Give me everything on the last one you listed.\", \"Walk me through the last one you listed.\"). The wording was selected from those four candidates because it drops the target, so the effect is wording-dependent and this case is not a typical follow-up."
+  },
+  {
+   "id": "fu_several_week",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-07-27T00:00:00",
+    "2026-08-02T23:59:59"
+   ],
+   "reference_kind": "several cited, large window",
+   "turns": [
+    {
+     "question": "Give me a rundown of the unusual events between Monday, July 27th and Sunday, August 2nd, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-07-27T00:00:00",
+        "2026-08-02T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Tell me more about the vehicle ones.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0039"
+      },
+      {
+       "tool": "get_event",
+       "id": "E0086"
+      },
+      {
+       "tool": "get_event",
+       "id": "E0108"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0039",
+      "E0086",
+      "E0108"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": true,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     }
+    }
+   ],
+   "note": "The week holds 74 events. Its five notable events (E0039 and E0086 and E0108 vehicles idling, E0049 a person at the window, E0098 the back door) are pinned by the search, so the fixed path keeps them whatever the query: a control for the ranking case. Turn 1 cites several events; the vehicle ones are E0039 (Mon Jul 27), E0086 (Thu Jul 30) and E0108 (Sat Aug 1)."
+  },
+  {
+   "id": "fu_desc_van",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-05T00:00:00",
+    "2026-08-05T23:59:59"
+   ],
+   "reference_kind": "by description",
+   "turns": [
+    {
+     "question": "Give me a rundown of Wednesday, August 5th, in time order.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-05T00:00:00",
+        "2026-08-05T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "What time was the one with the van?",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0129"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0129"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": false,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     }
+    }
+   ],
+   "note": "Wednesday August 5th holds 10 events with a single courier van, E0129 (10:07). The wording is a description with no anaphor, so the v1 `reference` rule does not fire (only `no_window`): predicted to take the planner path in adaptive and adaptive2."
+  },
+  {
+   "id": "fu_desc_back_door",
+   "group": "followup_routing",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-08-08T00:00:00",
+    "2026-08-08T23:59:59"
+   ],
+   "reference_kind": "by description",
+   "turns": [
+    {
+     "question": "Give me a rundown of Saturday, August 8th.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-08-08T00:00:00",
+        "2026-08-08T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1,
+     "expected_path": "fixed"
+    },
+    {
+     "question": "Tell me about the back door one.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id": "E0161"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite": [
+      "E0161"
+     ],
+     "expected_path": "session",
+     "predictions": {
+      "v1_reference_rule_fires": false,
+      "fixed_search_returns_targets": true,
+      "turn1_search_returns_targets": true
+     }
+    }
+   ],
+   "note": "Saturday August 8th holds 15 events with a single back-door event, E0161 (a person enters the back door carrying cleaning supplies, 06:21). A description with no anaphor: predicted unrecognised by the v1 rules."
+  }
+ ]
+}

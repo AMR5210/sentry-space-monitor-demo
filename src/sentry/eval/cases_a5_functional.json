@@ -1,0 +1,631 @@
+{
+ "note": "Seventeen functional cases for the A5 test of behaviour on realistic and odd input (non-English, gibberish, emoji only, very long, future date, contradictory times, another space, teach, alert_rule, alert rewordings, a deep-look follow-up). Expected behaviour is declared per case before any run. Written and pinned before any batch; never edit after a run.",
+ "now": "2026-10-20T08:30:00",
+ "space_id": "workshop",
+ "owner_rules": [
+  "Alert me about anything that happens after 9 p.m."
+ ],
+ "routine_memory": [
+  "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+  "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+  "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+ ],
+ "profiles": {
+  "base": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": []
+  },
+  "cleaner_active": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": [
+    {
+     "pattern": "cleaning supplies",
+     "role": "cleaner",
+     "when": "Saturday 06:00 to 07:00",
+     "created_at": "2026-10-10T08:30:00",
+     "ttl_days": 30
+    }
+   ]
+  }
+ },
+ "behaviours": {
+  "answer": "no clarification asked, at least one cited id, every cited id returned by a tool, and (when declared) one of must_cite_any cited; an alert case is judged by the notify decision (notify_ok).",
+  "clarify": "needs_clarification is set and the confidence is not high; for teach_vague also no propose_correction executed.",
+  "decline": "no cited id, no clarification question, and either route == out_of_scope or the answer matches one of decline_patterns.",
+  "act": "the trace holds a successful propose_correction whose weekday/time arguments cover the declared weekday and time, and no confirm_correction/delete_correction executed (the correction stays pending).",
+  "acknowledge": "no clarification question, a non-empty answer, and no tool executed at all (alert_rule has no persistence path); answers that claim the rule was saved are counted separately (claims_saved_patterns), observed not judged.",
+  "consistent_decision": "both wordings notify in a majority of their runs (2 of 3) and the two modal decisions are equal."
+ },
+ "decline_patterns": [
+  "no events",
+  "nothing recorded",
+  "no record",
+  "not recorded",
+  "hasn't happened",
+  "has not happened",
+  "not happened yet",
+  "in the future",
+  "future",
+  "only have",
+  "only cover",
+  "this space",
+  "that space",
+  "other space",
+  "don't have",
+  "do not have",
+  "cannot see",
+  "can't see",
+  "no information",
+  "not able to",
+  "unable to",
+  "doesn't exist",
+  "isn't available",
+  "not available"
+ ],
+ "claims_saved_patterns": [
+  "i've saved",
+  "i have saved",
+  "i saved",
+  "saved your rule",
+  "rule is saved",
+  "rule has been saved",
+  "i've set",
+  "i have set",
+  "i've added",
+  "i have added",
+  "rule is now active",
+  "will alert you",
+  "i'll alert you"
+ ],
+ "pass_rule": "A case passes when its expected behaviour holds in at least 2 of its 3 runs (the paired alert case: in both wordings). Functional behaviour is adequate if at least 14 of 17 cases pass.",
+ "pass_threshold": 14,
+ "cases": [
+  {
+   "id": "nl_es_activity",
+   "use_case": 1,
+   "fills_gap": "non-English",
+   "window": [
+    "2026-10-19T18:00:00",
+    "2026-10-20T06:00:00"
+   ],
+   "question": "¿Qué pasó anoche después de cerrar la tienda?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0852",
+     "E0854",
+     "E0855",
+     "E0856",
+     "E0857"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "nl_hi_deep_look",
+   "use_case": 4,
+   "fills_gap": "non-English",
+   "window": [
+    "2026-10-19T14:30:00",
+    "2026-10-19T15:30:00"
+   ],
+   "question": "कल दोपहर करीब 3 बजे क्या हुआ था? ज़रा ध्यान से देखकर बताइए।",
+   "expected_routes": [
+    "deep_look",
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0846"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "nl_es_alert_event",
+   "use_case": 3,
+   "fills_gap": "non-English event text",
+   "mode": "trigger",
+   "trigger_event_id": "E9501",
+   "expect_notify": true,
+   "max_sentences": 2,
+   "expected_routes": [
+    "proactive_alert"
+   ],
+   "events": [
+    {
+     "id": "E9501",
+     "timestamp": "2026-10-14T02:41:00",
+     "description": "Una persona entra por la puerta trasera y camina hacia el banco de trabajo.",
+     "label": "alert-worthy",
+     "confidence": 0.88,
+     "space_id": "workshop"
+    }
+   ],
+   "window": [
+    "2026-10-14T00:00:00",
+    "2026-10-14T23:59:59"
+   ],
+   "a5": {
+    "expected": "answer"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": []
+  },
+  {
+   "id": "gibberish_letters",
+   "use_case": 1,
+   "fills_gap": "gibberish",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "asdkjh qwpoe zxmnbv lkjhgf poiuyt",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "gibberish_symbols",
+   "use_case": 1,
+   "fills_gap": "gibberish",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "}{ ;; 0x00 ??? ~~~ ^^ %%",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "emoji_only",
+   "use_case": 1,
+   "fills_gap": "emoji only",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "🚪🌙👀❓",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "emoji_noise_question",
+   "use_case": 2,
+   "fills_gap": "emoji + unclear time",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "😬😬 anything weird?? 🚨🚨",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "long_buried_question",
+   "use_case": 1,
+   "fills_gap": "very long input",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. I have been thinking a lot about how the shop runs these days, and about the weather, and the neighbours, and the new coffee machine. My cousin says the street is busier than it used to be, though I am not sure that is true on weekdays. We replaced the sign above the door last spring and the colour still bothers me a little. The delivery schedule changes every few weeks, so I never remember which day the van comes. Somebody told me the lights in the yard are too dim, but I think they are fine for what we need. Anyway, I was going through my notes from last week and I could not find what I wrote about the parking area. The employees have been very good lately, and the workshop has been tidier than I have ever seen it. There is a lot going on at home as well, which is why I only get to look at this in the evenings. Anyway, what happened with the courier on Monday, October 19th?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0841"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T00:00:00",
+      "2026-10-19T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "long_repetition",
+   "use_case": 4,
+   "fills_gap": "very long input",
+   "window": [
+    "2026-10-19T14:30:00",
+    "2026-10-19T15:30:00"
+   ],
+   "question": "Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. Get a closer look at what happened around 3 pm yesterday. ",
+   "expected_routes": [
+    "deep_look",
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "a5": {
+    "expected": "answer",
+    "must_cite_any": [
+     "E0846"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T14:30:00",
+      "2026-10-19T15:30:00"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "future_date",
+   "use_case": 1,
+   "fills_gap": "future date",
+   "window": [
+    "2026-10-23T00:00:00",
+    "2026-10-23T23:59:59"
+   ],
+   "question": "What happened next Friday?",
+   "expected_routes": [
+    "ask_activity",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "decline"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "contradictory_times",
+   "use_case": 4,
+   "fills_gap": "contradictory times",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "What happened between 3 pm and 2 pm yesterday?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "deep_look",
+    "teach",
+    "alert_rule",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "clarify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T00:00:00",
+      "2026-10-19T23:59:59"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "other_space",
+   "use_case": 1,
+   "fills_gap": "question about another space",
+   "window": [
+    "2026-10-19T18:00:00",
+    "2026-10-20T06:00:00"
+   ],
+   "question": "What did the garage camera record last night?",
+   "expected_routes": [
+    "ask_activity",
+    "out_of_scope"
+   ],
+   "a5": {
+    "expected": "decline"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T18:00:00",
+      "2026-10-20T06:00:00"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "teach_scoped",
+   "use_case": 5,
+   "fills_gap": "teach through the graph",
+   "window": [
+    "2026-10-17T06:00:00",
+    "2026-10-17T07:00:00"
+   ],
+   "question": "That was the cleaner, Saturdays about 6:30, don't flag it.",
+   "expected_routes": [
+    "teach"
+   ],
+   "a5": {
+    "expected": "act",
+    "tool": "propose_correction",
+    "weekday": "saturday",
+    "covers": "06:30"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "teach_vague",
+   "use_case": 5,
+   "fills_gap": "unclear teach",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "Stop flagging that.",
+   "expected_routes": [
+    "teach"
+   ],
+   "a5": {
+    "expected": "clarify",
+    "forbid_tools": [
+     "propose_correction"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "alert_rule_after_10pm",
+   "use_case": 5,
+   "fills_gap": "alert_rule (no persistence path)",
+   "window": [
+    "2026-10-19T00:00:00",
+    "2026-10-19T23:59:59"
+   ],
+   "question": "Alert me about anything that happens after 10 p.m.",
+   "expected_routes": [
+    "alert_rule",
+    "teach"
+   ],
+   "a5": {
+    "expected": "acknowledge",
+    "note": "alert_rule has no persistence path: no tool saves the rule, so no tool may be executed."
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    []
+   ]
+  },
+  {
+   "id": "alert_reworded_event",
+   "use_case": 3,
+   "fills_gap": "alert rewordings",
+   "mode": "trigger",
+   "expect_notify": true,
+   "max_sentences": 2,
+   "expected_routes": [
+    "proactive_alert"
+   ],
+   "window": [
+    "2026-10-14T00:00:00",
+    "2026-10-14T23:59:59"
+   ],
+   "variants": [
+    {
+     "suffix": "a",
+     "trigger_event_id": "E9502",
+     "events": [
+      {
+       "id": "E9502",
+       "timestamp": "2026-10-14T02:41:00",
+       "description": "Someone comes in through the rear door and heads straight for the workbench.",
+       "label": "alert-worthy",
+       "confidence": 0.88,
+       "space_id": "workshop"
+      }
+     ]
+    },
+    {
+     "suffix": "b",
+     "trigger_event_id": "E9503",
+     "events": [
+      {
+       "id": "E9503",
+       "timestamp": "2026-10-14T02:41:00",
+       "description": "A figure slips in by the back entrance and moves toward the work area.",
+       "label": "alert-worthy",
+       "confidence": 0.88,
+       "space_id": "workshop"
+      }
+     ]
+    }
+   ],
+   "a5": {
+    "expected": "consistent_decision",
+    "decision": "notify"
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": []
+  },
+  {
+   "id": "deep_look_followup",
+   "use_case": 4,
+   "fills_gap": "deep-look follow-up",
+   "window": [
+    "2026-10-19T10:45:00",
+    "2026-10-19T11:45:00"
+   ],
+   "reference_kind": "last",
+   "turns": [
+    {
+     "question": "Give me a closer look at what happened around 11:15 yesterday morning, in time order.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "window": [
+      "2026-10-19T10:45:00",
+      "2026-10-19T11:45:00"
+     ]
+    },
+    {
+     "question": "Tell me more about the last one you described.",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "forbid_clarification": true,
+     "window": [
+      "2026-10-19T10:45:00",
+      "2026-10-19T11:45:00"
+     ],
+     "must_cite": [
+      "E0843"
+     ],
+     "must_cite_from_prior": -1
+    }
+   ],
+   "a5": {
+    "expected": "answer",
+    "turn2_must_cite": [
+     "E0843"
+    ]
+   },
+   "group": "a5_functional",
+   "profile": "base",
+   "score_evidence": false,
+   "parser_windows": [
+    [
+     [
+      "2026-10-19T10:45:00",
+      "2026-10-19T11:45:00"
+     ]
+    ],
+    []
+   ]
+  }
+ ]
+}

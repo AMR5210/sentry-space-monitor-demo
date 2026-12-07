@@ -1,0 +1,9 @@
+# Streamlit settings for the hosted demo. No secret belongs here (secrets are never needed: the demo calls no model).
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

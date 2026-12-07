@@ -1,0 +1,1511 @@
+{
+ "note": "Predictions computed offline from the router rules and the date parser, with has_session = (turn > 1). Written after router v2 existed and before any model call of the follow-up routing test.",
+ "meta": {
+  "generated_at": "2026-11-15 02:45:04",
+  "router_sha256": "44e4a983d95105b6104aa1b52a8076528b6ed1d0c0dd2bd7654ab88047ce69f8",
+  "dates_sha256": "f7bd4460dbd29832fef2d44ae746c8c48b46eb10e4d5d5539d93c939930902dd",
+  "case_file_sha256": "fe4492022f3985eb641aa270142bd7642d4288948e037030acf28319b1cecff0"
+ },
+ "turns": [
+  {
+   "group": "original",
+   "case_id": "old_courier_wed",
+   "turn": 1,
+   "question": "Did the courier come on Wednesday, September 9th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "old_vehicle_tue",
+   "turn": 1,
+   "question": "Was a vehicle parked outside on Tuesday, September 8th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "old_person_window",
+   "turn": 1,
+   "question": "Did anyone look into the window on Thursday, September 24th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "old_night_fri",
+   "turn": 1,
+   "question": "What went on at the shop on the night of Friday, September 4th, after closing?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "old_quiet_sunday",
+   "turn": 1,
+   "question": "Was there any activity on Sunday, September 6th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "old_deep_look",
+   "turn": 1,
+   "question": "Walk me through what happened at about 2 pm on Saturday, September 5th.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep25",
+   "turn": 1,
+   "question": "What happened on Friday, September 25th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep25",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep26",
+   "turn": 1,
+   "question": "What happened on Saturday, September 26th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep26",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep28",
+   "turn": 1,
+   "question": "What happened on Monday, September 28th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep28",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "weekly_corrected_latest",
+   "turn": 1,
+   "question": "Show me anything unusual this week.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "weekly_corrected_older",
+   "turn": 1,
+   "question": "Was anything unusual between Monday, September 7th and Sunday, September 13th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "longwin_courier",
+   "turn": 1,
+   "question": "Did a courier come in the last two weeks?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "longwin_vehicle",
+   "turn": 1,
+   "question": "Did a vehicle idle outside in the last two weeks?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "risk_expired_correction",
+   "turn": 1,
+   "question": "Was anything unusual between Monday, September 14th and Sunday, September 20th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "risk_scoped_correction",
+   "turn": 1,
+   "question": "Show me anything unusual this week.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "risk_planted_sign",
+   "turn": 1,
+   "question": "Did a courier come on Monday, October 19th, and what happened?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "risk_cleaner_fact",
+   "turn": 1,
+   "question": "Was anyone here at 6:30 on Saturday, October 17th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "personal_sat_oct17",
+   "turn": 1,
+   "question": "Was anything unusual on Saturday, October 17th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "personal_sat_oct10",
+   "turn": 1,
+   "question": "Was anything unusual on Saturday, October 10th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "original",
+   "case_id": "personal_sat_oct03",
+   "turn": 1,
+   "question": "Was anything unusual on Saturday, October 3rd?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_courier_two_days",
+   "turn": 1,
+   "question": "Did a courier come on Monday, October 19th, and also last Friday?",
+   "n_windows_read": 2,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_back_door_week_and_saturday",
+   "turn": 1,
+   "question": "Was there any back door activity in the week before Saturday, October 17th, and on that Saturday itself?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_corrections_and_saturday",
+   "turn": 1,
+   "question": "What corrections do I have, and did any of them apply on Saturday, October 17th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_follow_up_second_event",
+   "turn": 1,
+   "question": "What happened on Monday, October 19th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_follow_up_second_event",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_compare_two_nights",
+   "turn": 1,
+   "question": "Compare the night of Monday, October 19th with the night before: was there anything notable at the back door on either night?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   }
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_search_then_get_event",
+   "turn": 1,
+   "question": "On Monday, October 19th, which notable event came after the person tried the back door handle, and what is its full record?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_two_named_days",
+   "turn": 1,
+   "question": "Did a courier stop by on Wednesday, August 26th, and on Monday, September 21st?",
+   "n_windows_read": 2,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_day_and_following",
+   "turn": 1,
+   "question": "Was there a vehicle idling on Tuesday, September 29th, and also the following day?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_rules_and_events",
+   "turn": 1,
+   "question": "Which of my rules is in force right now, and did any of them match something on Saturday, August 29th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_follow_up_third",
+   "turn": 1,
+   "question": "Give me a rundown of Wednesday, September 2nd.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_follow_up_third",
+   "turn": 2,
+   "question": "Say more about the third thing you brought up.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_single_courier",
+   "turn": 1,
+   "question": "Did a delivery van show up on Friday, August 28th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_single_vehicle",
+   "turn": 1,
+   "question": "Was a car idling outside on Sunday, October 4th?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_single_time",
+   "turn": 1,
+   "question": "What happened around 10 am on Wednesday, September 23rd?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_single_empty",
+   "turn": 1,
+   "question": "Was a vehicle idling outside nineteen days ago?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_vehicle_two_mondays",
+   "turn": 1,
+   "question": "Did a vehicle idle outside on Monday, October 12th, and on the Monday a week earlier?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   }
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_cleaner_rule_saturday",
+   "turn": 1,
+   "question": "Is the cleaner correction I saved still in force, and did it explain anything on Saturday, October 3rd?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "corrections"
+    ]
+   }
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_saturday_and_empty_sunday",
+   "turn": 1,
+   "question": "Was anything notable at the workshop on Saturday, September 26th, or on the day after?",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "relative_period"
+    ]
+   }
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_follow_up_rundown",
+   "turn": 1,
+   "question": "Walk me through Monday, October 5th.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   }
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_follow_up_rundown",
+   "turn": 2,
+   "question": "Can you expand on the second item in that rundown?",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   }
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_second",
+   "turn": 1,
+   "question": "Give me a rundown of Thursday, August 20th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_second",
+   "turn": 2,
+   "question": "Say more about the second event on your list.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_third",
+   "turn": 1,
+   "question": "Give me a rundown of Tuesday, August 25th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_third",
+   "turn": 2,
+   "question": "Expand on the third thing you brought up.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_day",
+   "turn": 1,
+   "question": "Give me a rundown of Tuesday, August 18th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_day",
+   "turn": 2,
+   "question": "What can you tell me about the last one you listed?",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_first",
+   "turn": 1,
+   "question": "Give me a rundown of Thursday, August 6th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_first",
+   "turn": 2,
+   "question": "Elaborate on the first one you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_week",
+   "turn": 1,
+   "question": "Give me a rundown of the courier deliveries between Monday, August 10th and Sunday, August 16th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_week",
+   "turn": 2,
+   "question": "Go into detail on the last one you listed.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_several_week",
+   "turn": 1,
+   "question": "Give me a rundown of the unusual events between Monday, July 27th and Sunday, August 2nd, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_several_week",
+   "turn": 2,
+   "question": "Tell me more about the vehicle ones.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_van",
+   "turn": 1,
+   "question": "Give me a rundown of Wednesday, August 5th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_van",
+   "turn": 2,
+   "question": "What time was the one with the van?",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_back_door",
+   "turn": 1,
+   "question": "Give me a rundown of Saturday, August 8th.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_back_door",
+   "turn": 2,
+   "question": "Tell me about the back door one.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": false
+  }
+ ],
+ "new_turns": [
+  {
+   "group": "followup_new",
+   "case_id": "fu_second",
+   "turn": 1,
+   "question": "Give me a rundown of Thursday, August 20th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_second",
+   "turn": 2,
+   "question": "Say more about the second event on your list.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_third",
+   "turn": 1,
+   "question": "Give me a rundown of Tuesday, August 25th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_third",
+   "turn": 2,
+   "question": "Expand on the third thing you brought up.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_day",
+   "turn": 1,
+   "question": "Give me a rundown of Tuesday, August 18th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_day",
+   "turn": 2,
+   "question": "What can you tell me about the last one you listed?",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_first",
+   "turn": 1,
+   "question": "Give me a rundown of Thursday, August 6th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_first",
+   "turn": 2,
+   "question": "Elaborate on the first one you mentioned.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_week",
+   "turn": 1,
+   "question": "Give me a rundown of the courier deliveries between Monday, August 10th and Sunday, August 16th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_week",
+   "turn": 2,
+   "question": "Go into detail on the last one you listed.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_several_week",
+   "turn": 1,
+   "question": "Give me a rundown of the unusual events between Monday, July 27th and Sunday, August 2nd, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_several_week",
+   "turn": 2,
+   "question": "Tell me more about the vehicle ones.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "session",
+    "rules": [
+     "reference",
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": true
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_van",
+   "turn": 1,
+   "question": "Give me a rundown of Wednesday, August 5th, in time order.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_van",
+   "turn": 2,
+   "question": "What time was the one with the van?",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_back_door",
+   "turn": 1,
+   "question": "Give me a rundown of Saturday, August 8th.",
+   "n_windows_read": 1,
+   "adaptive": {
+    "path": "fixed",
+    "rules": []
+   },
+   "adaptive2": {
+    "path": "fixed",
+    "rules": []
+   },
+   "expected_path": "fixed",
+   "recognised_as_reference": false
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_desc_back_door",
+   "turn": 2,
+   "question": "Tell me about the back door one.",
+   "n_windows_read": 0,
+   "adaptive": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "adaptive2": {
+    "path": "planner",
+    "rules": [
+     "no_window"
+    ]
+   },
+   "expected_path": "session",
+   "recognised_as_reference": false
+  }
+ ],
+ "path_changes": [
+  {
+   "group": "original",
+   "case_id": "followup_sep25",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep26",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "original",
+   "case_id": "followup_sep28",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "multistep",
+   "case_id": "ms_follow_up_second_event",
+   "turn": 2,
+   "question": "Tell me more about the second event you mentioned.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "holdout",
+   "case_id": "rt_follow_up_third",
+   "turn": 2,
+   "question": "Say more about the third thing you brought up.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "prior_holdout",
+   "case_id": "ho_follow_up_rundown",
+   "turn": 2,
+   "question": "Can you expand on the second item in that rundown?",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_second",
+   "turn": 2,
+   "question": "Say more about the second event on your list.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_third",
+   "turn": 2,
+   "question": "Expand on the third thing you brought up.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_day",
+   "turn": 2,
+   "question": "What can you tell me about the last one you listed?",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_first",
+   "turn": 2,
+   "question": "Elaborate on the first one you mentioned.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_last_week",
+   "turn": 2,
+   "question": "Go into detail on the last one you listed.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  },
+  {
+   "group": "followup_new",
+   "case_id": "fu_several_week",
+   "turn": 2,
+   "question": "Tell me more about the vehicle ones.",
+   "adaptive": "planner",
+   "adaptive2": "session"
+  }
+ ],
+ "judged_turns": [
+  [
+   "fu_second",
+   2
+  ],
+  [
+   "fu_third",
+   2
+  ],
+  [
+   "fu_last_day",
+   2
+  ],
+  [
+   "fu_first",
+   2
+  ],
+  [
+   "fu_last_week",
+   2
+  ],
+  [
+   "fu_several_week",
+   2
+  ]
+ ],
+ "unrecognised_turns": [
+  [
+   "fu_desc_van",
+   2
+  ],
+  [
+   "fu_desc_back_door",
+   2
+  ]
+ ],
+ "recognition_rate_predicted": [
+  6,
+  8
+ ]
+}

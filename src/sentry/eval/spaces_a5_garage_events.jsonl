@@ -1,0 +1,55 @@
+{"id": "G1001", "timestamp": "2026-10-07T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1002", "timestamp": "2026-10-07T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1003", "timestamp": "2026-10-07T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1004", "timestamp": "2026-10-07T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1005", "timestamp": "2026-10-08T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1006", "timestamp": "2026-10-08T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1007", "timestamp": "2026-10-08T10:30:00", "description": "A delivery van stops at the roller door and a driver unloads a pallet of tyre boxes.", "label": "routine", "confidence": 0.88, "space_id": "garage"}
+{"id": "G1008", "timestamp": "2026-10-08T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1009", "timestamp": "2026-10-08T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1010", "timestamp": "2026-10-09T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1011", "timestamp": "2026-10-09T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1012", "timestamp": "2026-10-09T14:05:00", "description": "A mechanic moves a pallet with the forklift near the hoist.", "label": "notable", "confidence": 0.8, "space_id": "garage"}
+{"id": "G1013", "timestamp": "2026-10-09T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1014", "timestamp": "2026-10-09T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1015", "timestamp": "2026-10-10T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1016", "timestamp": "2026-10-10T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1017", "timestamp": "2026-10-10T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1018", "timestamp": "2026-10-12T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1019", "timestamp": "2026-10-12T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1020", "timestamp": "2026-10-12T10:35:00", "description": "A delivery van stops at the roller door and a driver unloads a pallet of tyre boxes.", "label": "routine", "confidence": 0.88, "space_id": "garage"}
+{"id": "G1021", "timestamp": "2026-10-12T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1022", "timestamp": "2026-10-12T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1023", "timestamp": "2026-10-13T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1024", "timestamp": "2026-10-13T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1025", "timestamp": "2026-10-13T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1026", "timestamp": "2026-10-13T16:20:00", "description": "A mechanic lifts a car on the hoist and removes a tyre.", "label": "routine", "confidence": 0.86, "space_id": "garage"}
+{"id": "G1027", "timestamp": "2026-10-13T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1028", "timestamp": "2026-10-14T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1029", "timestamp": "2026-10-14T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1030", "timestamp": "2026-10-14T10:28:00", "description": "A delivery van stops at the roller door and a driver unloads a pallet of tyre boxes.", "label": "routine", "confidence": 0.88, "space_id": "garage"}
+{"id": "G1031", "timestamp": "2026-10-14T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1032", "timestamp": "2026-10-14T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1033", "timestamp": "2026-10-15T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1034", "timestamp": "2026-10-15T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1035", "timestamp": "2026-10-15T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1036", "timestamp": "2026-10-15T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1037", "timestamp": "2026-10-15T21:05:00", "description": "A light is on near the hoist after closing. No one is visible.", "label": "notable", "confidence": 0.72, "space_id": "garage"}
+{"id": "G1038", "timestamp": "2026-10-16T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1039", "timestamp": "2026-10-16T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1040", "timestamp": "2026-10-16T10:33:00", "description": "A delivery van stops at the roller door and a driver unloads a pallet of tyre boxes.", "label": "routine", "confidence": 0.88, "space_id": "garage"}
+{"id": "G1041", "timestamp": "2026-10-16T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1042", "timestamp": "2026-10-16T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1043", "timestamp": "2026-10-17T06:30:00", "description": "A person carries a case of cleaning supplies in through the back door and puts it by the hoist.", "label": "notable", "confidence": 0.77, "space_id": "garage"}
+{"id": "G1044", "timestamp": "2026-10-17T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1045", "timestamp": "2026-10-17T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1046", "timestamp": "2026-10-17T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1047", "timestamp": "2026-10-18T03:55:00", "description": "A vehicle idles outside for a few minutes and drives away.", "label": "notable", "confidence": 0.7, "space_id": "garage"}
+{"id": "G1048", "timestamp": "2026-10-19T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}
+{"id": "G1049", "timestamp": "2026-10-19T09:42:00", "description": "A customer drives a car into the bay and leaves the keys at the desk.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1050", "timestamp": "2026-10-19T10:31:00", "description": "A delivery van stops at the roller door and a driver unloads a pallet of tyre boxes.", "label": "routine", "confidence": 0.88, "space_id": "garage"}
+{"id": "G1051", "timestamp": "2026-10-19T15:10:00", "description": "A customer collects a car from the bay and drives away.", "label": "routine", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1052", "timestamp": "2026-10-19T17:35:00", "description": "The last mechanic lowers the roller door and leaves.", "label": "routine", "confidence": 0.94, "space_id": "garage"}
+{"id": "G1053", "timestamp": "2026-10-19T19:45:00", "description": "The back door is open and no one is nearby.", "label": "notable", "confidence": 0.74, "space_id": "garage"}
+{"id": "G1054", "timestamp": "2026-10-20T02:14:00", "description": "A person opens the back door and walks in. They carry a bag toward the hoist.", "label": "alert-worthy", "confidence": 0.9, "space_id": "garage"}
+{"id": "G1055", "timestamp": "2026-10-20T07:30:00", "description": "A mechanic raises the roller door and turns on the lights.", "label": "routine", "confidence": 0.93, "space_id": "garage"}

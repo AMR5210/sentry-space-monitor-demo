@@ -1,0 +1,18 @@
+{
+  "kind": "video",
+  "file": "placeholder_clip.mp4",
+  "bytes": 402128,
+  "sha256": "21a07e05399fd1f7c914e018597b7a6229a07c16de939bb51fff8ea80d041efb",
+  "width": 480,
+  "height": 270,
+  "fps": 10,
+  "seconds": 120,
+  "codec": "H.264 (libx264)",
+  "crf": 32,
+  "pixel_format": "yuv420p",
+  "audio": false,
+  "encoder": "ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "note": "A generated placeholder: no footage, no people. No video is connected in this demo.",
+  "script": "scripts/make_placeholder_clip.py",
+  "made": "2026-11-30"
+}

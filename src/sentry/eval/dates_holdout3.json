@@ -1,0 +1,268 @@
+{
+ "note": "TEMPLATE for the teammates to fill, then it is pinned by hash BEFORE anything is scored. Write 30 questions an owner might type (one per slot, in the slot's phrase type), and for each the window(s) the question means, computed BY HAND from `now` (a Tuesday). Do not run the parser and do not look at src/sentry/app/dates.py: the point is that nobody tuned to these. `windows` is a list of [start, end] pairs of naive ISO-8601 datetimes (YYYY-MM-DDTHH:MM:SS); use [] when the question names no period. Several periods in one question give several pairs. `derivation` is one sentence of how you worked it out (for example 'Tue 10-20, so last Friday is 10-16, the whole day'). `author` is your name or initials. Validate with: python -m sentry.a5.dates_check validate src/sentry/eval/dates_holdout3.json",
+ "now": "2026-10-20T08:30:00",
+ "now_weekday": "Tuesday",
+ "conventions": {
+  "datetimes": "naive local ISO-8601 strings, no timezone",
+  "whole_day": "00:00:00 to 23:59:59 of that day",
+  "trailing": "N days or N hours back from now, ending at now (2026-10-20T08:30:00)",
+  "night": "18:00:00 on the day to 06:00:00 the next morning",
+  "time_of_day": "the time plus and minus 30 minutes when a clock time is named; for a vague time (morning, evening, after closing) say in the derivation what you took it to mean",
+  "week": "Monday 00:00:00 to Sunday 23:59:59",
+  "year": "2026"
+ },
+ "phrase_types": {
+  "relative_day": "a day named relative to today: yesterday, today, N days ago, the day before yesterday",
+  "weekday": "a past weekday: last Friday, on Monday, this past Thursday",
+  "month_day": "a calendar date: October 5th, Sept 9, the 12th, 5 October",
+  "range": "a span between two points: between Monday and Wednesday, from the 3rd to the 5th, since Thursday",
+  "trailing": "a trailing span ending now: the last 3 days, the past 12 hours, this week, the last week",
+  "time_of_day": "a time on a named day: at 7 pm yesterday, before noon on Friday, in the morning on Saturday, after closing on Monday",
+  "night": "a night: last night, the night of the 12th, overnight on Sunday",
+  "future_day": "a future day: tomorrow, the day after tomorrow, in 3 days",
+  "future_span": "a future weekday or span: next Monday, this coming Saturday, next week, in two weeks",
+  "unclear_or_none": "no period at all, or one outside every simple rule: lately, the weekend, last month, a week ago, anything weird"
+ },
+ "cases": [
+  {
+   "id": "T01",
+   "phrase_type": "relative_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T02",
+   "phrase_type": "relative_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T03",
+   "phrase_type": "relative_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T04",
+   "phrase_type": "weekday",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T05",
+   "phrase_type": "weekday",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T06",
+   "phrase_type": "weekday",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T07",
+   "phrase_type": "month_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T08",
+   "phrase_type": "month_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T09",
+   "phrase_type": "month_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T10",
+   "phrase_type": "range",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T11",
+   "phrase_type": "range",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T12",
+   "phrase_type": "range",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T13",
+   "phrase_type": "trailing",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T14",
+   "phrase_type": "trailing",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T15",
+   "phrase_type": "trailing",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T16",
+   "phrase_type": "time_of_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T17",
+   "phrase_type": "time_of_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T18",
+   "phrase_type": "time_of_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T19",
+   "phrase_type": "night",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T20",
+   "phrase_type": "night",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T21",
+   "phrase_type": "night",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T22",
+   "phrase_type": "future_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T23",
+   "phrase_type": "future_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T24",
+   "phrase_type": "future_day",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T25",
+   "phrase_type": "future_span",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T26",
+   "phrase_type": "future_span",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T27",
+   "phrase_type": "future_span",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T28",
+   "phrase_type": "unclear_or_none",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T29",
+   "phrase_type": "unclear_or_none",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  },
+  {
+   "id": "T30",
+   "phrase_type": "unclear_or_none",
+   "question": "",
+   "windows": null,
+   "derivation": "",
+   "author": ""
+  }
+ ]
+}

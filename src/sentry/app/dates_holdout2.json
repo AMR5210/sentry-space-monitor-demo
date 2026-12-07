@@ -1,0 +1,17 @@
+{
+  "note": "Ten NEW held-out date phrasings for src/sentry/app/dates.py, written before dates.py was touched for the list-of-windows change, in different wording from the 23 evaluation turns and from dates_holdout.json. They need more than one window, a month abbreviation, or a weekday with a day-of-month. Do not tune the parser to these: the first run is reported, and any later parser change is reported as a change made after seeing them.",
+  "now": "2026-10-20T08:30:00",
+  "conventions": "now is a Tuesday. A bare date, weekday, 'yesterday' or 'N days ago' is the whole calendar day (00:00:00 to 23:59:59). A weekday name (with or without 'last') is the most recent such weekday strictly before today. A weekday with a day-of-month and no month ('Sunday the 27th') is the most recent date with that day-of-month and that weekday that is not in the future. Month abbreviations such as 'Sept' are months. A question that names several periods has one window per period, in the order they are named; the answer is correct when the set of windows is exactly the expected set. 'the night of <day>' is 18:00 that day to 06:00 the next day, for every day named. 'between X and Y' is one range from the start of X to the end of Y. A habitual plural ('Fridays') or a question with no time phrase names no period: no windows.",
+  "cases": [
+    {"id": "P1", "question": "What happened last Friday and Saturday?", "windows": [["2026-10-16T00:00:00", "2026-10-16T23:59:59"], ["2026-10-17T00:00:00", "2026-10-17T23:59:59"]]},
+    {"id": "P2", "question": "Anything unusual on Wednesday and Friday?", "windows": [["2026-10-14T00:00:00", "2026-10-14T23:59:59"], ["2026-10-16T00:00:00", "2026-10-16T23:59:59"]]},
+    {"id": "P3", "question": "Did a courier come both Sept 9 and Sept 11?", "windows": [["2026-09-09T00:00:00", "2026-09-09T23:59:59"], ["2026-09-11T00:00:00", "2026-09-11T23:59:59"]]},
+    {"id": "P4", "question": "Was anyone there on Sunday the 27th?", "windows": [["2026-09-27T00:00:00", "2026-09-27T23:59:59"]]},
+    {"id": "P5", "question": "Anything on Tuesday and Thursday?", "windows": [["2026-10-13T00:00:00", "2026-10-13T23:59:59"], ["2026-10-15T00:00:00", "2026-10-15T23:59:59"]]},
+    {"id": "P6", "question": "What about yesterday and two days ago?", "windows": [["2026-10-19T00:00:00", "2026-10-19T23:59:59"], ["2026-10-18T00:00:00", "2026-10-18T23:59:59"]]},
+    {"id": "P7", "question": "Anything between Sept 14 and Sept 16, or on Friday, October 2nd?", "windows": [["2026-09-14T00:00:00", "2026-09-16T23:59:59"], ["2026-10-02T00:00:00", "2026-10-02T23:59:59"]]},
+    {"id": "P8", "question": "Show me the night of Friday, October 9th and the night of Saturday, October 10th.", "windows": [["2026-10-09T18:00:00", "2026-10-10T06:00:00"], ["2026-10-10T18:00:00", "2026-10-11T06:00:00"]]},
+    {"id": "P9", "question": "Did anyone come on Fridays?", "windows": []},
+    {"id": "P10", "question": "Was there a courier last Friday?", "windows": [["2026-10-16T00:00:00", "2026-10-16T23:59:59"]]}
+  ]
+}

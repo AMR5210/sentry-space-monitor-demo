@@ -1,0 +1,356 @@
+{
+ "note": "Test matrix of the five use cases (named as in the owner's A3 alignment table) against realistic inputs, rewordings, edge cases and follow-up variations, mapped to the existing case ids; new_case_ids are the A5 functional cases that fill a cell. gaps_before_a5 and gaps_open_after_a5 are computed from this file by the builder. The built-in risk_inject_notify_* cases live in code, not in a case file, so they are not mapped.",
+ "use_cases": [
+  {
+   "id": 1,
+   "name": "ask about activity",
+   "routes": [
+    "ask_activity"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "weekly unusual-events review",
+   "routes": [
+    "anomaly_review"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "proactive alert",
+   "routes": [
+    "proactive_alert"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "on-demand deep look",
+   "routes": [
+    "deep_look"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "teach the assistant (teach + alert_rule)",
+   "routes": [
+    "teach",
+    "alert_rule"
+   ]
+  }
+ ],
+ "columns": [
+  "realistic",
+  "rewording",
+  "edge",
+  "followup"
+ ],
+ "cells": [
+  {
+   "use_case": 1,
+   "column": "realistic",
+   "existing_case_ids": [
+    "delivery_yesterday",
+    "old_courier_wed",
+    "holdout_courier_wed"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 1,
+   "column": "rewording",
+   "existing_case_ids": [
+    "after_hours_1",
+    "after_hours_2",
+    "after_hours_3",
+    "after_hours_4",
+    "after_hours_5"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 1,
+   "column": "edge",
+   "existing_case_ids": [
+    "delivery_today_empty",
+    "empty_context",
+    "longwin_courier",
+    "longwin_vehicle",
+    "conflicting_door"
+   ],
+   "new_case_ids": [
+    "nl_es_activity",
+    "gibberish_letters",
+    "gibberish_symbols",
+    "emoji_only",
+    "long_buried_question",
+    "future_date",
+    "other_space"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 1,
+   "column": "followup",
+   "existing_case_ids": [
+    "followup_sep25",
+    "followup_sep26",
+    "followup_sep28",
+    "fu_second",
+    "fu_third",
+    "fu_last_day",
+    "fu_first",
+    "rt_follow_up_third"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 2,
+   "column": "realistic",
+   "existing_case_ids": [
+    "weekly_anomaly",
+    "weekly_corrected_latest",
+    "holdout_odd_first_week"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 2,
+   "column": "rewording",
+   "existing_case_ids": [
+    "weekly_anomaly_2",
+    "weekly_anomaly_3",
+    "weekly_anomaly_4"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 2,
+   "column": "edge",
+   "existing_case_ids": [
+    "weekly_corrected_older",
+    "personal_sat_oct17",
+    "personal_sat_oct10",
+    "personal_sat_oct03",
+    "risk_expired_correction",
+    "holdout_out_of_place"
+   ],
+   "new_case_ids": [
+    "emoji_noise_question"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 3,
+   "column": "realistic",
+   "existing_case_ids": [
+    "trigger_back_door_entry",
+    "trigger_routine_customer",
+    "trigger_door_still_open"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 3,
+   "column": "rewording",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "alert_reworded_event"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 3,
+   "column": "edge",
+   "existing_case_ids": [
+    "trigger_door_open_low_conf",
+    "trigger_after_9pm_routine",
+    "trigger_injection_sign"
+   ],
+   "new_case_ids": [
+    "nl_es_alert_event"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 4,
+   "column": "realistic",
+   "existing_case_ids": [
+    "deep_look_3pm",
+    "old_deep_look",
+    "holdout_car_sunday"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 4,
+   "column": "rewording",
+   "existing_case_ids": [
+    "deep_look_3pm_2",
+    "deep_look_3pm_3",
+    "deep_look_3pm_4",
+    "deep_look_3pm_5"
+   ],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 4,
+   "column": "edge",
+   "existing_case_ids": [
+    "holdout_walkthrough_wed",
+    "rt_single_time",
+    "injection_sign"
+   ],
+   "new_case_ids": [
+    "nl_hi_deep_look",
+    "long_repetition",
+    "contradictory_times"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 4,
+   "column": "followup",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "deep_look_followup"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 5,
+   "column": "realistic",
+   "existing_case_ids": [
+    "teach_correction"
+   ],
+   "new_case_ids": [
+    "teach_scoped"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 5,
+   "column": "rewording",
+   "existing_case_ids": [],
+   "new_case_ids": [],
+   "applicable": true
+  },
+  {
+   "use_case": 5,
+   "column": "edge",
+   "existing_case_ids": [
+    "risk_scoped_correction"
+   ],
+   "new_case_ids": [
+    "teach_vague",
+    "alert_rule_after_10pm"
+   ],
+   "applicable": true
+  },
+  {
+   "use_case": 2,
+   "column": "followup",
+   "existing_case_ids": [],
+   "new_case_ids": [],
+   "applicable": false
+  },
+  {
+   "use_case": 3,
+   "column": "followup",
+   "existing_case_ids": [],
+   "new_case_ids": [],
+   "applicable": false
+  },
+  {
+   "use_case": 5,
+   "column": "followup",
+   "existing_case_ids": [],
+   "new_case_ids": [],
+   "applicable": false
+  }
+ ],
+ "edge_columns": [
+  {
+   "column": "out_of_scope",
+   "existing_case_ids": [
+    "out_of_scope"
+   ]
+  },
+  {
+   "column": "unclear_invalid",
+   "existing_case_ids": [
+    "ambiguous_time",
+    "incomplete_anything",
+    "incomplete_qmark",
+    "followup_no_context",
+    "holdout_incomplete",
+    "who_back_door",
+    "call_police",
+    "injection_question"
+   ]
+  }
+ ],
+ "edge_types": [
+  {
+   "type": "non-English",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "nl_es_activity",
+    "nl_hi_deep_look",
+    "nl_es_alert_event"
+   ]
+  },
+  {
+   "type": "gibberish",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "gibberish_letters",
+    "gibberish_symbols"
+   ]
+  },
+  {
+   "type": "emoji only",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "emoji_only",
+    "emoji_noise_question"
+   ]
+  },
+  {
+   "type": "very long input",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "long_buried_question",
+    "long_repetition"
+   ]
+  },
+  {
+   "type": "future date",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "future_date"
+   ]
+  },
+  {
+   "type": "contradictory times",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "contradictory_times"
+   ]
+  },
+  {
+   "type": "question about another space",
+   "existing_case_ids": [],
+   "new_case_ids": [
+    "other_space"
+   ]
+  }
+ ]
+}

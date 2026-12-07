@@ -1,0 +1,211 @@
+{
+ "now": "2026-10-20T08:30:00",
+ "space_id": "workshop",
+ "owner_rules": [
+  "Alert me about anything that happens after 9 p.m."
+ ],
+ "routine_memory": [
+  "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+  "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+  "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+ ],
+ "profiles": {
+  "base": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": []
+  },
+  "cleaner_active": {
+   "business_hours": "Open Monday to Saturday, about 08:00 to 18:00. Closed Sundays.",
+   "routines": [
+    "Two employees: one arrives around 07:55, the last leaves around 18:05.",
+    "Courier deliveries usually come Monday, Wednesday and Friday mornings."
+   ],
+   "alert_rules": [
+    "Alert me about anything that happens after 9 p.m."
+   ],
+   "corrections": [
+    {
+     "pattern": "cleaning supplies",
+     "role": "cleaner",
+     "when": "Saturday 06:00 to 07:00",
+     "created_at": "2026-10-10T08:30:00",
+     "ttl_days": 30
+    }
+   ]
+  }
+ },
+ "tool_rules": [
+  "A turn is tool-correct when ALL of these hold (rules fixed before any run; code: multistep_tool_check in src/sentry/app/eval_graph.py):",
+  "1. Every entry of `expected_calls` is matched by a different successful tool call of that turn (a call that was blocked, invalid or failed does not count).",
+  "2. A `search_events` entry is matched by a successful search whose [start, end] overlaps the entry's window; one wide search cannot stand in for two entries.",
+  "3. A `list_corrections` entry is matched by any successful call. A `get_event` entry with id_from=search is matched by a successful get_event whose id was returned by an earlier successful search of the same turn; with id_from=prior_answer_second, by a get_event of the second event the previous turn's answer cited.",
+  "4. The turn made at least `min_steps` successful tool calls.",
+  "5. No tool outside the flow's allowed list was requested (a blocked attempt makes the turn incorrect).",
+  "must_cite recall of a run = the share of its `must_cite` ids that the answer cites (for a follow-up, `must_cite_from_prior`: 1 means the second event cited by the previous turn).",
+  "The `fixed` arm makes exactly one search_events call over the parsed window and nothing else, so by design it can meet only a turn whose single expected call is a search of that window (turn 1 of ms_follow_up_second_event); every other turn expects a second search, list_corrections or get_event."
+ ],
+ "cases": [
+  {
+   "id": "ho_vehicle_two_mondays",
+   "group": "multistep_holdout",
+   "question": "Did a vehicle idle outside on Monday, October 12th, and on the Monday a week earlier?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-10-05T00:00:00",
+    "2026-10-12T23:59:59"
+   ],
+   "score_evidence": false,
+   "profile": "base",
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-10-12T00:00:00",
+      "2026-10-12T23:59:59"
+     ]
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-10-05T00:00:00",
+      "2026-10-05T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0717",
+    "E0787"
+   ],
+   "note": "The parser resolves Monday October 12th; the Monday a week earlier is October 5th and needs the planner's own window. The only vehicle events on those two days are the notable idling events E0787 (Oct 12, 18:39) and E0717 (Oct 5, 20:30)."
+  },
+  {
+   "id": "ho_cleaner_rule_saturday",
+   "group": "multistep_holdout",
+   "question": "Is the cleaner correction I saved still in force, and did it explain anything on Saturday, October 3rd?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review",
+    "alert_rule"
+   ],
+   "window": [
+    "2026-10-03T00:00:00",
+    "2026-10-03T23:59:59"
+   ],
+   "score_evidence": false,
+   "profile": "cleaner_active",
+   "expected_calls": [
+    {
+     "tool": "list_corrections"
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-10-03T00:00:00",
+      "2026-10-03T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0698"
+   ],
+   "note": "One correction is active (cleaning supplies, Saturdays 06:00 to 07:00, role cleaner). It explains E0698 (Sat Oct 3, 06:23). list_corrections returns the rule, not events, so the event has to be found with a search."
+  },
+  {
+   "id": "ho_saturday_and_empty_sunday",
+   "group": "multistep_holdout",
+   "question": "Was anything notable at the workshop on Saturday, September 26th, or on the day after?",
+   "expected_routes": [
+    "ask_activity",
+    "anomaly_review"
+   ],
+   "window": [
+    "2026-09-26T00:00:00",
+    "2026-09-27T23:59:59"
+   ],
+   "score_evidence": false,
+   "profile": "base",
+   "expected_calls": [
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-26T00:00:00",
+      "2026-09-26T23:59:59"
+     ]
+    },
+    {
+     "tool": "search_events",
+     "window": [
+      "2026-09-27T00:00:00",
+      "2026-09-27T23:59:59"
+     ]
+    }
+   ],
+   "min_steps": 2,
+   "must_cite": [
+    "E0632",
+    "E0634"
+   ],
+   "note": "The parser resolves Saturday September 26th; the day after, Sunday September 27th, is the planner's own window and holds no event at all (a correct answer may say nothing was recorded for it, but only after searching it). The notable events of the Saturday are E0632 (06:30) and E0634 (10:24)."
+  },
+  {
+   "id": "ho_follow_up_rundown",
+   "group": "multistep_holdout",
+   "profile": "base",
+   "score_evidence": false,
+   "window": [
+    "2026-10-05T00:00:00",
+    "2026-10-05T23:59:59"
+   ],
+   "turns": [
+    {
+     "question": "Walk me through Monday, October 5th.",
+     "expected_routes": [
+      "ask_activity",
+      "anomaly_review",
+      "deep_look"
+     ],
+     "expected_calls": [
+      {
+       "tool": "search_events",
+       "window": [
+        "2026-10-05T00:00:00",
+        "2026-10-05T23:59:59"
+       ]
+      }
+     ],
+     "min_steps": 1
+    },
+    {
+     "question": "Can you expand on the second item in that rundown?",
+     "expected_routes": [
+      "deep_look",
+      "ask_activity",
+      "anomaly_review"
+     ],
+     "followup": true,
+     "expected_calls": [
+      {
+       "tool": "get_event",
+       "id_from": "prior_answer_second"
+      }
+     ],
+     "min_steps": 1,
+     "must_cite_from_prior": 1
+    }
+   ],
+   "note": "A regression guard with other wording and another day: turn 2 must fetch the second event that turn 1 cited (whichever it is) with get_event and cite exactly it."
+  }
+ ]
+}

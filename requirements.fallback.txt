@@ -1,0 +1,6 @@
+# Hosted demo (replay mode): THIRD-PARTY packages only. Do not add "." or "-e .": the app runs from the checkout (streamlit_app.py puts src/ on sys.path)
+# because sentry.config finds data/ relative to the source file. Same ranges as pyproject.toml ([project] and the "app" extra); fastembed is left out on purpose (TF-IDF retrieval).
+streamlit>=1.50
+pydantic>=2.5
+langgraph>=1.2,<2
+mcp>=1.30,<2

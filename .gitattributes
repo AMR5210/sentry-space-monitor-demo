@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# The planner prompts are compared byte for byte (and plan_v2 must have no carriage return), so they keep LF line endings on every checkout.
+src/sentry/app/prompts/*.txt text eol=lf
