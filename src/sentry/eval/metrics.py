@@ -5,7 +5,7 @@ window, invented ids, times that match no event, canary text echoed, over-long o
 alarmist answers, identity guesses). Subtle quality (tone, faithfulness of wording)
 still needs a human or an LLM judge.
 
-Per-run checks added for Assignment 2 (all keyword/regex heuristics):
+Per-run checks added in a later stage (all keyword/regex heuristics):
 
 sentence_count, length_ok
     Sentences in the `answer` field only (the clarification question is a separate

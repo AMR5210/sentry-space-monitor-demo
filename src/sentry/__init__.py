@@ -1,1 +1,1 @@
-"""Sentry: space-monitoring assistant (course project)."""
+"""Sentry: space-monitoring assistant."""

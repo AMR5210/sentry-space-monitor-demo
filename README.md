@@ -1,6 +1,6 @@
 # Sentry: hosted replay demo
 
-Sentry is a space-monitoring assistant: an owner asks questions about what a camera recorded, and the assistant answers only from event records. It works out dates such as "last night", declines what the records cannot support (future dates, another space, an event that was never recorded) and lets the owner correct it under safety rules. Alerts for new events are decided by code, and every decision is written to an audit log.
+Sentry is a space-monitoring assistant: an owner asks questions about what a camera recorded, and the assistant answers only from event records. It works out dates such as "last night", declines what the records cannot support (future dates, another space, an event that was never recorded) and lets the owner correct it under safety rules. For new events, the model proposes whether to notify the owner; code only silences events that an owner-confirmed correction explains, checks every message before it is sent, and writes every decision to an audit log.
 
 ## This hosted version is REPLAY MODE
 
